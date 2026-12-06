@@ -5,7 +5,7 @@
     <div class="section-header">
         <div class="section-title-group">
             <span class="section-tag">GET IN TOUCH</span>
-            <h2 class="section-title">Let's Connect</h2>
+            <h2 class="section-title">Contact Me</h2>
         </div>
     </div>
 
@@ -14,6 +14,28 @@
             Whether you're looking to build scalable microservices, discuss developer tools like Bifurc, explore
             engineering opportunities, or simply want to say hello — feel free to reach out.
         </p>
+
+        <!-- Contact Form -->
+        <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+                <label class="form-field">
+                    <span>Name</span>
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label class="form-field">
+                    <span>Email</span>
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+            </div>
+            <label class="form-field">
+                <span>Message</span>
+                <textarea name="message" rows="5" required></textarea>
+            </label>
+            <div class="form-actions">
+                <button type="submit" class="form-submit">Send message</button>
+                <span class="form-status" id="contact-form-status" role="status" aria-live="polite"></span>
+            </div>
+        </form>
 
         <!-- Primary Actionable Contact Channels (2-column balanced grid) -->
         <div class="connect-cards-grid">

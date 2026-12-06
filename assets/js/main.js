@@ -255,6 +255,49 @@
     }
 
     // ----------------------------------------------------
+    // Contact Form
+    // ----------------------------------------------------
+    function initContactForm() {
+        const form = document.getElementById('contact-form');
+        if (!form) return;
+        const status = document.getElementById('contact-form-status');
+        const button = form.querySelector('button[type="submit"]');
+
+        function setStatus(msg, kind) {
+            status.textContent = msg;
+            status.className = 'form-status' + (kind ? ' is-' + kind : '');
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            button.disabled = true;
+            setStatus('Sending…', '');
+            try {
+                const res = await fetch('https://contact.harshalkudale.com/v1/send/64f11c3f-9b74-42a3-b054-cb70d57cfe95', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(Object.fromEntries(new FormData(form))),
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    form.reset();
+                    setStatus('Thanks! Your message was sent.', 'success');
+                    showToast('Message sent!');
+                } else {
+                    setStatus((data.error && data.error.message) || 'Something went wrong.', 'error');
+                }
+            } catch {
+                setStatus("Couldn't send your message. Please try again.", 'error');
+            }
+            button.disabled = false;
+        });
+    }
+
+    // ----------------------------------------------------
     // Initialize Everything on DOMContentLoaded
     // ----------------------------------------------------
     document.addEventListener('DOMContentLoaded', function () {
@@ -270,6 +313,7 @@
         initScrollReveal();
         initBackToTop();
         initSmoothScroll();
+        initContactForm();
     });
 
     // Run theme apply immediately to prevent flash

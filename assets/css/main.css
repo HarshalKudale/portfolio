@@ -12,15 +12,15 @@
        Warm, slightly tinted whites instead of generic blue-gray
        ========================================================= */
 
-    --color-bg: #f7fbff;
-    --color-bg-secondary: #ffffff;
-    --color-bg-tertiary: #eef6fc;
+    --color-bg: #faf7f2;
+    --color-bg-secondary: #fffdf9;
+    --color-bg-tertiary: #f1ece3;
 
-    --color-card-bg: #ffffff;
-    --color-card-border: #e2e8f0;
-    --color-card-hover-border: #7dd3fc;
+    --color-card-bg: #fffdf9;
+    --color-card-border: #e7e0d3;
+    --color-card-hover-border: #d9a58a;
 
-    --color-border: #e2e8f0;
+    --color-border: #e7e0d3;
 
     --color-card-shadow:
         0 1px 2px rgba(0, 0, 0, 0.03),
@@ -28,69 +28,69 @@
 
     --color-card-hover-shadow:
         0 4px 8px rgba(0, 0, 0, 0.04),
-        0 12px 28px rgba(14, 116, 144, 0.12);
+        0 12px 28px rgba(120, 70, 40, 0.12);
 
 
     /* =========================================================
        TYPOGRAPHY
        ========================================================= */
 
-    --color-text: #0f172a;
-    --color-text-muted: #475569;
-    --color-text-subtle: #94a3b8;
+    --color-text: #1c1917;
+    --color-text-muted: #57534e;
+    --color-text-subtle: #a8a29e;
 
 
     /* =========================================================
-       PRIMARY ACCENT — OCEAN BLUE
+       PRIMARY ACCENT — TERRACOTTA
        Your portfolio's main identity
        ========================================================= */
 
-    --color-accent: #0369a1;
-    --color-accent-light: #0ea5e9;
-    --color-accent-hover: #075985;
+    --color-accent: #b4532a;
+    --color-accent-light: #d97745;
+    --color-accent-hover: #8f3f1d;
 
-    --color-accent-glow: rgba(14, 165, 233, 0.22);
-    --color-accent-subtle: rgba(14, 165, 233, 0.08);
+    --color-accent-glow: rgba(180, 83, 42, 0.25);
+    --color-accent-subtle: rgba(180, 83, 42, 0.08);
 
 
     /* =========================================================
        SECONDARY SEMANTIC COLORS
        ========================================================= */
 
-    --color-emerald: #0f766e;
-    --color-emerald-bg: rgba(13, 148, 136, 0.08);
-    --color-emerald-border: rgba(13, 148, 136, 0.24);
+    --color-emerald: #4d7c5a;
+    --color-emerald-bg: rgba(77, 124, 90, 0.10);
+    --color-emerald-border: rgba(77, 124, 90, 0.28);
 
-    --color-cyan: #0891b2;
-    --color-cyan-bg: rgba(8, 145, 178, 0.08);
+    --color-cyan: #a16207;
+    --color-cyan-bg: rgba(161, 98, 7, 0.09);
 
 
     /* =========================================================
        TAGS / CHIPS
        ========================================================= */
 
-    --color-tag-bg: #f0f7fc;
-    --color-tag-text: #334155;
-    --color-tag-border: #dceaf5;
+    --color-tag-bg: #f3eee5;
+    --color-tag-text: #44403c;
+    --color-tag-border: #e7e0d3;
 
 
     /* =========================================================
        CODE
        ========================================================= */
 
-    --color-code-bg: #0f172a;
+    --color-code-bg: #1c1917;
     --color-code-text: #f4f4f5;
 
-    --color-code-inline-bg: #f1f5f9;
-    --color-code-inline-text: #1e293b;
+    --color-code-inline-bg: #f1ece3;
+    --color-code-inline-text: #292524;
 
 
     /* =========================================================
        HEADER / GLASS
        ========================================================= */
 
-    --header-bg: rgba(247, 251, 255, 0.85);
-    --header-border: rgba(15, 23, 42, 0.08);
+    --header-bg: rgba(250, 247, 242, 0.85);
+    --header-border: rgba(28, 25, 23, 0.08);
 
 
     /* =========================================================
@@ -159,20 +159,20 @@
 
 /* =============================================================
    DARK THEME
-   Deep ocean navy with sky-blue and aqua highlights
+   Warm charcoal with peach highlights
    ============================================================= */
 
 [data-theme="dark"] {
 
     /* Base */
 
-    --color-bg: #0a1628;
-    --color-bg-secondary: #0f1f36;
-    --color-bg-tertiary: #152a46;
+    --color-bg: #14110f;
+    --color-bg-secondary: #1b1714;
+    --color-bg-tertiary: #241e1a;
 
-    --color-card-bg: #0f1f36;
+    --color-card-bg: #1b1714;
     --color-card-border: rgba(255, 255, 255, 0.08);
-    --color-card-hover-border: rgba(56, 189, 248, 0.45);
+    --color-card-hover-border: rgba(232, 168, 124, 0.45);
 
     --color-border: rgba(255, 255, 255, 0.08);
 
@@ -190,50 +190,50 @@
 
     /* Typography */
 
-    --color-text: #e2e8f0;
-    --color-text-muted: #94a3b8;
-    --color-text-subtle: #64748b;
+    --color-text: #ede6dc;
+    --color-text-muted: #a79d91;
+    --color-text-subtle: #766d63;
 
 
     /* Primary Accent */
 
-    --color-accent: #38bdf8;
-    --color-accent-light: #7dd3fc;
-    --color-accent-hover: #0ea5e9;
+    --color-accent: #e8a87c;
+    --color-accent-light: #f2c3a2;
+    --color-accent-hover: #d98a58;
 
-    --color-accent-glow: rgba(56, 189, 248, 0.24);
-    --color-accent-subtle: rgba(56, 189, 248, 0.09);
+    --color-accent-glow: rgba(232, 168, 124, 0.26);
+    --color-accent-subtle: rgba(232, 168, 124, 0.09);
 
 
     /* Secondary colors */
 
-    --color-emerald: #2dd4bf;
-    --color-emerald-bg: rgba(45, 212, 191, 0.10);
-    --color-emerald-border: rgba(45, 212, 191, 0.25);
+    --color-emerald: #9bc4a3;
+    --color-emerald-bg: rgba(155, 196, 163, 0.11);
+    --color-emerald-border: rgba(155, 196, 163, 0.28);
 
-    --color-cyan: #22d3ee;
-    --color-cyan-bg: rgba(34, 211, 238, 0.10);
+    --color-cyan: #e3c06e;
+    --color-cyan-bg: rgba(227, 192, 110, 0.11);
 
 
     /* Tags */
 
     --color-tag-bg: rgba(255, 255, 255, 0.055);
-    --color-tag-text: #cbd5e1;
+    --color-tag-text: #d6cdc1;
     --color-tag-border: rgba(255, 255, 255, 0.08);
 
 
     /* Code */
 
-    --color-code-bg: #06101f;
+    --color-code-bg: #0f0d0b;
     --color-code-text: #f4f4f5;
 
     --color-code-inline-bg: rgba(255, 255, 255, 0.07);
-    --color-code-inline-text: #e2e8f0;
+    --color-code-inline-text: #ede6dc;
 
 
     /* Header */
 
-    --header-bg: rgba(10, 22, 40, 0.85);
+    --header-bg: rgba(20, 17, 15, 0.85);
     --header-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -1631,6 +1631,102 @@ main {
 .connect-card-value:hover {
     color: var(--color-accent);
     text-decoration: underline;
+}
+
+/* Contact Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.form-field input,
+.form-field textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    width: 100%;
+    resize: vertical;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.form-submit {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--color-bg);
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.25rem;
+    transition: background var(--transition-fast);
+}
+
+.form-submit:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+}
+
+.form-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.form-status {
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+}
+
+.form-status.is-success {
+    color: var(--color-emerald);
+}
+
+.form-status.is-error {
+    color: #b91c1c;
+}
+
+[data-theme="dark"] .form-status.is-error {
+    color: #f08a7e;
+}
+
+@media (max-width: 560px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Location & Availability Status Bar */
