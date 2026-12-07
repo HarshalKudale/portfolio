@@ -277,7 +277,7 @@
             button.disabled = true;
             setStatus('Sending…', '');
             try {
-                const res = await fetch('https://contact.harshalkudale.com/v1/send/64f11c3f-9b74-42a3-b054-cb70d57cfe95', {
+                const res = await fetch('https://inbox.harshalkudale.com/v1/send/5ce80281-2aab-416f-8912-bc68d9e527db', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(Object.fromEntries(new FormData(form))),
