@@ -1,56 +1,19 @@
-{{ $posts := where .Site.RegularPages "Section" "posts" }}
-
-<section id="writing" class="section section-writing">
-    <div class="section-header">
-        <div class="section-title-group">
-            <span class="section-tag">WRITING</span>
-            <h2 class="section-title">Latest Articles</h2>
-        </div>
-        {{ if gt (len $posts) 3 }}
-        <a href="/posts/" class="section-link">
-            <span>All Articles</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-        </a>
-        {{ end }}
-    </div>
-
-    <div class="posts-cards-list">
-        {{ range first 3 $posts }}
-        <a href="{{ .RelPermalink }}" class="post-preview-card">
-            <div class="post-preview-main">
-                <div class="post-preview-meta">
-                    <time datetime="{{ .Date.Format "2006-01-02" }}" class="post-date">{{ .Date.Format "Jan 2, 2006" }}</time>
-                    <span class="meta-dot">·</span>
-                    <span class="post-read-time">{{ .ReadingTime }} min read</span>
-                </div>
-                <h3 class="post-preview-title">{{ .Title }}</h3>
-                {{ with .Params.description }}
-                <p class="post-preview-desc">{{ . }}</p>
-                {{ else }}
-                {{ with .Summary }}
-                <p class="post-preview-desc">{{ . | plainify | truncate 140 }}</p>
-                {{ end }}
-                {{ end }}
-
-                {{ with .Params.tags }}
-                <div class="post-preview-tags">
-                    {{ range . }}
-                    <span class="tag-pill">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
-            </div>
-
-            <div class="post-preview-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </div>
-        </a>
-        {{ end }}
-    </div>
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- with $posts }}
+<section id="writing" class="section writing-section" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="section-head section-head-row reveal">
+      <div>
+        <p class="kicker mono">04 · Writing</p>
+        <h2 id="writing-title" class="section-title">Notes from the workbench</h2>
+      </div>
+      <a href="/posts/" class="link-arrow">All articles {{ partial "icon.html" (dict "name" "arrow-right" "size" 15) }}</a>
+    </header>
+    <ul class="post-grid" role="list">
+      {{- range first 3 . }}
+      <li class="reveal">{{ partial "post-card.html" . }}</li>
+      {{- end }}
+    </ul>
+  </div>
 </section>
+{{- end }}

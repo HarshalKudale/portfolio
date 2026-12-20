@@ -1,19 +1,14 @@
 {{ define "main" }}
-<div data-pagefind-ignore="all" class="not-found-container">
-    <span class="not-found-code">404</span>
-    <h1 class="not-found-title">Page not found</h1>
-    <p class="not-found-text">
-        The link you followed doesn't exist, was moved, or is under construction.
-    </p>
-    <div class="not-found-actions">
-        <a href="/" class="btn btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Back to Home</span>
-        </a>
-        <a href="/projects/" class="btn btn-secondary">Explore Projects</a>
+<section class="not-found" aria-labelledby="nf-title">
+  <div class="wrap">
+    <p class="nf-code mono" aria-hidden="true">404</p>
+    <h1 id="nf-title" class="page-title">This page doesn't exist</h1>
+    <p class="page-lede">The link may be old, or the page has moved.</p>
+    <div class="link-row">
+      <a href="/" class="btn btn-primary">{{ partial "icon.html" (dict "name" "arrow-left" "size" 16) }} Home</a>
+      <a href="/projects/" class="btn btn-outline">Projects</a>
+      <a href="/posts/" class="btn btn-outline">Writing</a>
     </div>
-</div>
+  </div>
+</section>
 {{ end }}

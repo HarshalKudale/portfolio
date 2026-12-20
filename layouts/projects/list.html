@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $projects := .Pages.ByWeight -}}
+<div class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Projects</li></ol></nav>
+    <h1 class="page-title reveal">Projects</h1>
+    <p class="page-lede reveal">Developer tools and utilities I've designed, built and shipped on my own time. Each card links to a write-up with what it does, how it's built and where to get it.</p>
+  </div>
+</div>
+<section class="section section-tight" aria-labelledby="all-projects">
+  <div class="wrap">
+    <h2 id="all-projects" class="visually-hidden">All projects</h2>
+    <ul class="card-grid card-grid-lg" role="list">
+      {{ range $projects }}
+      <li class="reveal">{{ partial "project-card.html" . }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

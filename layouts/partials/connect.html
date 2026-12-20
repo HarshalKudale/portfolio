@@ -1,132 +1,48 @@
-{{ $profile := site.Data.profile }}
-{{ $links := site.Data.links }}
+{{- $profile := site.Data.profile -}}
+<section id="contact" class="section contact-section" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-intro reveal">
+      <p class="kicker mono">05 · Contact</p>
+      <h2 id="contact-title" class="section-title">Let's talk</h2>
+      <p class="section-lede">About microservices, developer tools like Bifurc, engineering opportunities, or just to say hello.</p>
 
-<section id="contact" class="section section-connect">
-    <div class="section-header">
-        <div class="section-title-group">
-            <span class="section-tag">GET IN TOUCH</span>
-            <h2 class="section-title">Contact Me</h2>
-        </div>
+      <ul class="contact-list" role="list">
+        <li>
+          {{ partial "icon.html" (dict "name" "mail" "size" 18) }}
+          <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>
+          <button type="button" class="icon-btn icon-btn-sm" data-copy="{{ $profile.email }}" aria-label="Copy email address">{{ partial "icon.html" (dict "name" "copy" "size" 15) }}</button>
+        </li>
+        <li>{{ partial "icon.html" (dict "name" "pin" "size" 18) }}<span>{{ $profile.location }} <span class="muted">(IST, UTC+5:30)</span></span></li>
+        <li><span class="status-dot" aria-hidden="true"></span><span>Open for senior engineering roles and collaboration</span></li>
+      </ul>
+
+      <ul class="link-row" role="list">
+        <li><a class="btn btn-sm btn-outline" href="{{ site.Params.github }}" rel="me">{{ partial "icon.html" (dict "name" "github" "size" 15) }} GitHub</a></li>
+        <li><a class="btn btn-sm btn-outline" href="{{ site.Params.linkedin }}" rel="me">{{ partial "icon.html" (dict "name" "linkedin" "size" 15) }} LinkedIn</a></li>
+        <li><a class="btn btn-sm btn-outline" href="/HarshalKudale.pdf">{{ partial "icon.html" (dict "name" "file" "size" 15) }} Resume <span class="visually-hidden">(PDF)</span></a></li>
+      </ul>
     </div>
 
-    <div class="connect-wrapper">
-        <p class="connect-intro">
-            Whether you're looking to build scalable microservices, discuss developer tools like Bifurc, explore
-            engineering opportunities, or simply want to say hello — feel free to reach out.
-        </p>
-
-        <!-- Contact Form -->
-        <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-row">
-                <label class="form-field">
-                    <span>Name</span>
-                    <input type="text" name="name" autocomplete="name" required>
-                </label>
-                <label class="form-field">
-                    <span>Email</span>
-                    <input type="email" name="email" autocomplete="email" required>
-                </label>
-            </div>
-            <label class="form-field">
-                <span>Message</span>
-                <textarea name="message" rows="5" required></textarea>
-            </label>
-            <div class="form-actions">
-                <button type="submit" class="form-submit">Send message</button>
-                <span class="form-status" id="contact-form-status" role="status" aria-live="polite"></span>
-            </div>
-        </form>
-
-        <!-- Primary Actionable Contact Channels (2-column balanced grid) -->
-        <div class="connect-cards-grid">
-            <!-- Email Card -->
-            <div class="connect-card">
-                <div class="connect-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </div>
-                <div class="connect-card-details">
-                    <span class="connect-card-label">Email</span>
-                    <a href="mailto:{{ $profile.email }}" class="connect-card-value" title="{{ $profile.email }}">{{
-                        $profile.email }}</a>
-                </div>
-                <button class="copy-action-btn" data-copy="{{ $profile.email }}" aria-label="Copy email address"
-                    title="Copy Email">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Phone Card -->
-            {{ with $profile.phone }}
-            <div class="connect-card">
-                <div class="connect-card-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                        </path>
-                    </svg>
-                </div>
-                <div class="connect-card-details">
-                    <span class="connect-card-label">Direct Phone</span>
-                    <a href="tel:{{ replaceRE " " "" . }}" class="connect-card-value" title="{{ . }}">{{ . }}</a>
-                </div>
-                <button class="copy-action-btn" data-copy="{{ . }}" aria-label="Copy phone number" title="Copy Phone">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
-            </div>
-            {{ end }}
+    <form class="contact-form reveal" id="contact-form" novalidate aria-describedby="contact-form-note">
+      <p id="contact-form-note" class="muted form-note">All fields are required.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" type="text" name="name" autocomplete="name" required>
         </div>
-
-        <!-- Location & Availability Status Bar -->
-        <div class="connect-meta-row">
-            <div class="meta-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" class="meta-icon">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>Based in <strong>{{ $profile.location }}</strong> (IST · UTC+5:30)</span>
-            </div>
-            <div class="meta-item">
-                <span class="status-dot-mini"></span>
-                <span>Open for senior engineering roles & collaboration</span>
-            </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" type="email" name="email" autocomplete="email" required>
         </div>
-
-        <!-- Social Profiles Strip -->
-        <div class="connect-social-strip">
-            <span class="strip-label">Profiles & Links:</span>
-            <div class="strip-links">
-                {{ range $links.professional }}
-                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="strip-link">
-                    <span>{{ .name }}</span>
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <path d="M7 17l9.2-9.2M17 17V7H7" />
-                    </svg>
-                </a>
-                {{ end }}
-                {{ range $links.personal }}
-                <a href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener noreferrer" {{ end }}
-                    class="strip-link">
-                    <span>{{ .name }}</span>
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <path d="M7 17l9.2-9.2M17 17V7H7" />
-                    </svg>
-                </a>
-                {{ end }}
-            </div>
-        </div>
-    </div>
+      </div>
+      <div class="field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="5" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Send message {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}</button>
+        <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
 </section>

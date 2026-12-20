@@ -1,58 +1,38 @@
-{{ $experience := site.Data.experience }}
+{{- $experience := site.Data.experience -}}
+{{- $education := site.Data.education -}}
+<section id="experience" class="section experience-section" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker mono">03 · Experience</p>
+      <h2 id="experience-title" class="section-title">Where I've worked and studied</h2>
+    </header>
 
-<section id="experience" class="section section-experience">
-    <div class="section-header">
-        <div class="section-title-group">
-            <span class="section-tag">CAREER</span>
-            <h2 class="section-title">Professional Experience</h2>
-        </div>
-    </div>
-
-    <div class="experience-timeline">
-        {{ range $experience }}
-        <div class="timeline-item">
-            <div class="timeline-marker">
-                <span class="timeline-dot"></span>
-                <span class="timeline-line"></span>
-            </div>
-
-            <div class="experience-card">
-                <div class="exp-card-header">
-                    <div class="exp-title-meta">
-                        <h3 class="exp-role">{{ .role }}</h3>
-                        <div class="exp-company-row">
-                            <span class="exp-company">{{ .company }}</span>
-                            <span class="exp-location">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                {{ .location }}
-                            </span>
-                        </div>
-                    </div>
-                    <span class="exp-period-badge">{{ .period }}</span>
-                </div>
-
-                {{ with .skills }}
-                <div class="exp-skills-list">
-                    {{ range . }}
-                    <span class="exp-skill-pill">{{ . }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
-
-                <ul class="exp-highlights-list">
-                    {{ range .highlights }}
-                    <li class="exp-highlight-item">
-                        <span class="bullet-point">▸</span>
-                        <span class="highlight-text">{{ . }}</span>
-                    </li>
-                    {{ end }}
-                </ul>
-            </div>
-        </div>
-        {{ end }}
-    </div>
+    <ol class="timeline" role="list">
+      {{- range $experience }}
+      <li class="timeline-item reveal">
+        <div class="timeline-when mono">{{ .period }}</div>
+        <article class="timeline-card">
+          <h3 class="timeline-role">{{ .role }}</h3>
+          <p class="timeline-org">{{ .company }} <span class="muted">· {{ .location }}</span></p>
+          <ul class="timeline-points">
+            {{- range .highlights }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{ with .skills }}<ul class="tech-list tech-list-sm" role="list" aria-label="Technologies">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        </article>
+      </li>
+      {{- end }}
+      {{- range $education }}
+      <li class="timeline-item reveal">
+        <div class="timeline-when mono">{{ .period }}</div>
+        <article class="timeline-card">
+          <h3 class="timeline-role">{{ .degree }}</h3>
+          <p class="timeline-org">{{ .institution }} <span class="muted">· {{ .location }}</span></p>
+          <ul class="timeline-points">
+            {{- range .highlights }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </article>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
 </section>

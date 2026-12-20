@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# harshalkudale.com
 
-## Getting Started
+Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework, no web fonts).
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+hugo server          # or: npm run dev
+hugo --gc --minify   # production build into public/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Projects (one page each, home page showcase, structured data) | `content/projects/<name>/index.md` front matter |
+| Articles | `content/posts/<slug>/index.md` |
+| Experience, education, skills, profile | `data/*.yaml` |
+| Animated project visuals | `layouts/partials/visuals/<name>.html` + the "Project visuals" block in `assets/css/main.css` |
+| Styles / scripts | `assets/css/main.css`, `assets/css/syntax.css`, `assets/js/main.js` |
+| SEO: meta, Open Graph, Twitter, JSON-LD | `layouts/partials/head.html`, `layouts/partials/schema.html` |
+| Social card and icons | `static/og.png`, `static/favicon.svg`, `static/*.png` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding a project
 
-## Learn More
+Create `content/projects/<name>/index.md` with `title`, `weight` (order), `tagline`, `description`, `format`, `tech`, `links`
+and optionally `featured: true` (big showcase on the home page), `proof`, `features`, `benchmark`, `github: { owner, repo }`
+(live stars and release downloads, shown only when GitHub answers), `accent` (`teal`, `violet`, `amber`, `pink`, `orange`, `sky`)
+and `visual` (a partial in `layouts/partials/visuals/`).
 
-To learn more about Next.js, take a look at the following resources:
+## Accessibility and motion
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Skip link, semantic landmarks, labelled form fields, visible focus rings, AA contrast in both themes. All animation stops under
+`prefers-reduced-motion: reduce`, and project animations only run while they're on screen.

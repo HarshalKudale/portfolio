@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Tags</li></ol></nav>
+    <h1 class="page-title">Tags</h1>
+  </div>
+</div>
+<section class="section section-tight" aria-label="Tags">
+  <div class="wrap">
+    <ul class="chip-list chip-list-lg" role="list">
+      {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="muted">{{ .Count }}</span></a></li>{{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

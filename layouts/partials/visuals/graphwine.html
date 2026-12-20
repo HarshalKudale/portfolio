@@ -1,0 +1,20 @@
+<div class="vz vz-graphwine">
+  <svg viewBox="0 0 400 260" focusable="false">
+    <g class="vg-edges" fill="none" stroke-width="1.6">
+      <path pathLength="1" d="M78 40 C 120 40, 120 100, 168 100"/>
+      <path pathLength="1" d="M232 100 C 270 100, 270 60, 300 60"/>
+      <path pathLength="1" d="M232 100 C 270 100, 270 140, 300 140"/>
+      <path pathLength="1" d="M200 118 C 200 160, 200 170, 200 196"/>
+      <path pathLength="1" d="M232 100 C 300 100, 300 220, 318 220"/>
+    </g>
+    <g class="vg-nodes mono">
+      <g class="n n0"><rect x="14" y="26" width="72" height="28" rx="7"/><text x="50" y="44">POST /orders</text></g>
+      <g class="n n1"><rect x="160" y="86" width="80" height="28" rx="7"/><text x="200" y="104">place()</text></g>
+      <g class="n n2 ext"><rect x="300" y="46" width="88" height="28" rx="7"/><text x="344" y="64">DB · save</text></g>
+      <g class="n n3 ext"><rect x="300" y="126" width="88" height="28" rx="7"/><text x="344" y="144">HTTP · charge</text></g>
+      <g class="n n4"><rect x="160" y="196" width="80" height="28" rx="7"/><text x="200" y="214">validate()</text></g>
+      <g class="n n5 ext"><rect x="318" y="206" width="70" height="28" rx="7"/><text x="353" y="224">MQ · emit</text></g>
+    </g>
+  </svg>
+  <p class="vg-q mono"><span>gw callers</span> place <span class="vg-ans">→ 1 entry point, 3 externals</span></p>
+</div>

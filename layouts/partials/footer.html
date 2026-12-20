@@ -1,36 +1,25 @@
-<footer class="footer">
-    <div class="container footer-container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <span class="footer-logo">{{ .Site.Params.author }}</span>
-                <p class="footer-desc">Senior Software Developer · Pune, India</p>
-            </div>
-            <button class="back-to-top-btn" id="back-to-top" aria-label="Back to top">
-                <span>Top</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="19" x2="12" y2="5"></line>
-                    <polyline points="5 12 12 5 19 12"></polyline>
-                </svg>
-            </button>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="footer-links">
-                <a href="https://bifurc.app" target="_blank" rel="noopener">Bifurc</a>
-                <span class="separator">•</span>
-                <a href="https://github.com/HarshalKudale" target="_blank" rel="noopener">GitHub</a>
-                <span class="separator">•</span>
-                <a href="https://www.linkedin.com/in/HarshalKudale/" target="_blank" rel="noopener">LinkedIn</a>
-                <span class="separator">•</span>
-                <a href="/HarshalKudale.pdf" target="_blank" rel="noopener">Resume</a>
-                <span class="separator">•</span>
-                <a href="/posts/">Articles</a>
-                <span class="separator">•</span>
-                <a href="https://store.harshalkudale.com" target="_blank" rel="noopener">Store</a>
-            </div>
-            <p class="footer-copyright">
-                © {{ now.Year }} {{ .Site.Params.author | default .Site.Title }}. Crafted with precision.
-            </p>
-        </div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">Harshal Kudale</p>
+      <p class="muted">Software developer in Pune, India. Building open-source developer tools.</p>
     </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/posts/">Writing</a></li>
+        <li><a href="/posts/index.xml">RSS</a></li>
+        <li><a href="/HarshalKudale.pdf">Resume (PDF)</a></li>
+        <li><a href="{{ site.Params.github }}" rel="me">GitHub</a></li>
+        <li><a href="{{ site.Params.linkedin }}" rel="me">LinkedIn</a></li>
+        {{- range site.Data.links.personal }}{{ if hasPrefix .url "http" }}
+        <li><a href="{{ .url }}">{{ .name }}</a></li>
+        {{- end }}{{ end }}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="muted">© {{ now.Year }} Harshal Kudale. Built with Hugo and plain CSS.</p>
+    <a href="#main" class="back-top">Back to top {{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}</a>
+  </div>
 </footer>

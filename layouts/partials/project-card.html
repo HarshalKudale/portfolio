@@ -1,0 +1,12 @@
+<article class="card accent-{{ .Params.accent }}" data-spotlight>
+  <div class="card-visual" aria-hidden="true">{{ partial (printf "visuals/%s.html" .Params.visual) . }}</div>
+  <div class="card-body">
+    <p class="card-kind mono">{{ .Params.format }}{{ with .Params.status }} · {{ . }}{{ end }}</p>
+    <h3 class="card-title"><a href="{{ .RelPermalink }}" class="stretched">{{ .Title }}</a></h3>
+    <p class="card-text">{{ .Params.tagline }}</p>
+    <ul class="tech-list tech-list-sm" role="list" aria-label="Built with">
+      {{ range first 4 .Params.tech }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ partial "project-stats.html" . }}
+  </div>
+</article>

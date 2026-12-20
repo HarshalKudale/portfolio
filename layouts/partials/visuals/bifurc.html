@@ -1,0 +1,20 @@
+<div class="vz vz-bifurc">
+  <div class="vz-window">
+    <div class="vz-titlebar"><i></i><i></i><i></i><span class="mono">Bifurc · capture</span></div>
+    <div class="vb-flow">
+      <span class="vb-node mono">browser</span>
+      <span class="vb-wire"><b></b><b></b><b></b></span>
+      <span class="vb-node vb-node-main mono">api.localhost</span>
+      <span class="vb-wire"><b></b><b></b><b></b></span>
+      <span class="vb-node mono">:8080</span>
+    </div>
+    <ul class="vb-rows mono">
+      <li><span class="m get">GET</span><span class="u">/users/42</span><span class="s ok">200</span></li>
+      <li><span class="m post">POST</span><span class="u">/orders</span><span class="s ok">201</span></li>
+      <li><span class="m put">PUT</span><span class="u">/cart/7</span><span class="s mock">MOCK</span></li>
+      <li><span class="m get">GET</span><span class="u">/graphql</span><span class="s ok">200</span></li>
+      <li><span class="m del">WS</span><span class="u">/live</span><span class="s ok">101</span></li>
+    </ul>
+    <div class="vb-term mono"><span class="p">$</span> bifurc status<span class="caret"></span></div>
+  </div>
+</div>

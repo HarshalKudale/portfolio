@@ -1,0 +1,43 @@
+{{- $p := .page -}}
+{{- $flip := modBool .index 2 | not -}}
+<article class="feature reveal accent-{{ $p.Params.accent }}{{ if $flip }} is-flipped{{ end }}" aria-labelledby="feat-{{ $p.File.ContentBaseName }}">
+  <div class="feature-visual" data-tilt aria-hidden="true">
+    <div class="visual-frame">
+      {{ partial (printf "visuals/%s.html" $p.Params.visual) $p }}
+    </div>
+  </div>
+
+  <div class="feature-body">
+    <p class="feature-meta mono">
+      <span class="feature-index">0{{ add .index 1 }}</span>
+      <span>{{ $p.Params.format }}</span>
+    </p>
+    <h3 class="feature-title" id="feat-{{ $p.File.ContentBaseName }}">
+      <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+    </h3>
+    <p class="feature-tagline">{{ $p.Params.tagline }}</p>
+
+    {{ with $p.Params.proof }}
+    <ul class="proof-grid" role="list">
+      {{ range . }}
+      <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+
+    {{ with $p.Params.benchmark }}
+    {{ partial "benchmark.html" . }}
+    {{ end }}
+
+    <ul class="tech-list" role="list" aria-label="Built with">
+      {{ range $p.Params.tech }}<li>{{ . }}</li>{{ end }}
+    </ul>
+
+    {{ partial "project-stats.html" $p }}
+
+    <div class="feature-actions">
+      {{ partial "project-links.html" $p }}
+      <a href="{{ $p.RelPermalink }}" class="link-arrow">How it works<span class="visually-hidden">: {{ $p.Title }}</span> {{ partial "icon.html" (dict "name" "arrow-right" "size" 15) }}</a>
+    </div>
+  </div>
+</article>

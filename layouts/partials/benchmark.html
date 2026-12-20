@@ -1,0 +1,15 @@
+{{- $max := 0 -}}
+{{- range .rows }}{{ if gt .value $max }}{{ $max = .value }}{{ end }}{{ end -}}
+<figure class="bench">
+  <figcaption><span class="bench-title">{{ .title }}</span> <span class="muted">· {{ .unit }}, lower is better</span></figcaption>
+  <ul class="bench-rows" role="list">
+    {{- range .rows }}
+    <li class="bench-row{{ if .highlight }} is-hl{{ end }}">
+      <span class="bench-name">{{ .name }}</span>
+      <span class="bench-track" aria-hidden="true"><span class="bench-bar" style="--w: {{ div (mul .value 100.0) $max | math.Round }}%"></span></span>
+      <span class="bench-value mono">{{ .label }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  {{ with .note }}<p class="bench-note muted">{{ . }}</p>{{ end }}
+</figure>

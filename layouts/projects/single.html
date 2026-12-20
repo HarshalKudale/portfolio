@@ -1,0 +1,50 @@
+{{ define "main" }}
+<article class="project-page accent-{{ .Params.accent }}" aria-labelledby="project-title">
+  <header class="page-hero project-hero">
+    <div class="wrap project-hero-grid">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li aria-current="page">{{ .Title }}</li></ol></nav>
+        <p class="feature-meta mono"><span>{{ .Params.format }}</span>{{ with .Params.status }}<span class="status-pill">{{ . }}</span>{{ end }}</p>
+        <h1 id="project-title" class="page-title reveal">{{ .Title }}</h1>
+        <p class="page-lede reveal">{{ .Params.tagline }}</p>
+        <div class="reveal">{{ partial "project-links.html" . }}</div>
+        {{ partial "project-stats.html" . }}
+      </div>
+      <div class="feature-visual" data-tilt aria-hidden="true"><div class="visual-frame">{{ partial (printf "visuals/%s.html" .Params.visual) . }}</div></div>
+    </div>
+  </header>
+
+  <div class="wrap project-layout">
+    <div class="prose project-prose">
+      {{ .Content }}
+
+      {{ with .Params.features }}
+      <h2>What it does</h2>
+      <ul class="feature-list">
+        {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+      {{ end }}
+
+      {{ with .Params.benchmark }}
+      <h2>Benchmark</h2>
+      {{ partial "benchmark.html" . }}
+      {{ end }}
+    </div>
+
+    <aside class="project-aside" aria-label="Project facts">
+      <dl class="facts">
+        {{ with .Params.proof }}{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}{{ end }}
+        {{ with .Params.platforms }}<div><dt>Runs on</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+        {{ with .Params.license }}<div><dt>License</dt><dd>{{ . }}</dd></div>{{ end }}
+      </dl>
+      <h2 class="aside-title mono">Built with</h2>
+      <ul class="tech-list" role="list">{{ range .Params.tech }}<li>{{ . }}</li>{{ end }}</ul>
+    </aside>
+  </div>
+
+  <nav class="wrap pager" aria-label="More projects">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}" class="pager-link"><span class="muted mono">Previous</span><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="pager-link pager-next"><span class="muted mono">Next</span><span>{{ .Title }}</span></a>{{ end }}
+  </nav>
+</article>
+{{ end }}
