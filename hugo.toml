@@ -1,6 +1,11 @@
 baseURL = 'https://harshalkudale.com/'
 locale = 'en-us'
 title = 'Harshal Kudale'
+enableRobotsTXT = true
+
+[sitemap]
+  changefreq = 'monthly'
+  priority = 0.5
 
 # Taxonomies
 [taxonomies]
@@ -8,8 +13,12 @@ title = 'Harshal Kudale'
 
 # Parameters
 [params]
-  description = "Senior Software Developer specializing in Java 17, Spring Boot, Microservices, Event-Driven Architectures, and Modern Full-Stack Systems"
+  description = "Harshal Kudale is a senior full-stack developer in Pune who builds open-source developer tools: Bifurc, graphwine, PostSink and NerveDeck. Java, Spring Boot, Rust and TypeScript."
   author = "Harshal Kudale"
+  jobTitle = "Senior Software Developer"
+  ogImage = "/og.png"
+  github = "https://github.com/HarshalKudale"
+  linkedin = "https://www.linkedin.com/in/harshalkudale/"
   
   # GoatCounter Analytics
   goatcounter = "hkudale"
@@ -60,7 +69,8 @@ title = 'Harshal Kudale'
     isPlainText = true
 
 [outputs]
-  home = ["HTML", "JSON"]
+  home = ["HTML", "JSON", "RSS"]
+  section = ["HTML", "RSS"]
 
 # Build settings
 [build]

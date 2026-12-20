@@ -1,0 +1,8 @@
+{{- $p := .page -}}{{- $h := .level | default 3 -}}
+<article class="row accent-{{ $p.Params.accent }}">
+  <span class="row-swatch" aria-hidden="true"></span>
+  <h{{ $h }} class="row-title"><a href="{{ $p.RelPermalink }}" class="stretched">{{ $p.Title }}</a></h{{ $h }}>
+  <p class="row-text">{{ $p.Params.tagline }}</p>
+  <p class="row-meta">{{ $p.Params.format }}</p>
+  <span class="row-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-up-right" "size" 22) }}</span>
+</article>

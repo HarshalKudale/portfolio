@@ -1,15 +1,14 @@
 {{ define "main" }}
-<div data-pagefind-ignore="all">
-    <a href="/posts/" class="back-link">← All posts</a>
-
-    <h1>Posts tagged "{{ .Title }}"</h1>
-
-    <section class="section">
-        <div class="post-list">
-            {{ range .Pages }}
-            {{ partial "post-card.html" . }}
-            {{ end }}
-        </div>
-    </section>
-</div>
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/posts/">Writing</a></li><li aria-current="page">#{{ .Title }}</li></ol></nav>
+    <h1 class="page-title">#{{ .Title }}</h1>
+  </div>
+</header>
+<section class="paper-section paper-section-tight" aria-labelledby="tag-articles">
+  <div class="wrap">
+    <h2 id="tag-articles" class="visually-hidden">Articles</h2>
+    <ul class="post-rows post-rows-dark" role="list">{{ range .Pages }}<li>{{ partial "post-card.html" . }}</li>{{ end }}</ul>
+  </div>
+</section>
 {{ end }}

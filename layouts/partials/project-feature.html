@@ -1,0 +1,29 @@
+{{- $p := .page -}}
+<section class="chapter accent-{{ $p.Params.accent }}" aria-labelledby="ch-{{ $p.File.ContentBaseName }}">
+  <p class="chapter-ghost" aria-hidden="true" data-drift="{{ if modBool .index 2 }}-0.25{{ else }}0.25{{ end }}">{{ $p.Title }} {{ $p.Title }}</p>
+  <div class="wrap chapter-grid">
+    <div class="chapter-copy">
+      <p class="chapter-kicker reveal">{{ $p.Params.format }}</p>
+      <h3 class="chapter-title reveal" id="ch-{{ $p.File.ContentBaseName }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+      <p class="chapter-tagline reveal">{{ $p.Params.tagline }}</p>
+
+      {{ with $p.Params.proof }}
+      <dl class="proof reveal">
+        {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      </dl>
+      {{ end }}
+
+      {{ with $p.Params.benchmark }}{{ partial "benchmark.html" . }}{{ end }}
+
+      <p class="chapter-tech reveal"><span class="visually-hidden">Built with: </span>{{ delimit $p.Params.tech " · " }}</p>
+      {{ partial "project-stats.html" $p }}
+      <div class="chapter-actions reveal">
+        {{ partial "project-links.html" $p }}
+        <a href="{{ $p.RelPermalink }}" class="u-link">The full story<span class="visually-hidden"> of {{ $p.Title }}</span></a>
+      </div>
+    </div>
+    <div class="chapter-visual" aria-hidden="true">
+      <div class="visual-frame" data-parallax="-0.08">{{ partial (printf "visuals/%s.html" $p.Params.visual) $p }}</div>
+    </div>
+  </div>
+</section>

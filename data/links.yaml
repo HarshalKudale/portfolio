@@ -9,12 +9,6 @@ professional:
     url: "/HarshalKudale.pdf"
     icon: "file-text"
 
-projects:
-  - name: "Bifurc"
-    url: "https://bifurc.app"
-  - name: "NoMoreEdge"
-    url: "https://github.com/HarshalKudale/NoMoreEdge"
-
 personal:
   - name: "Store"
     url: "https://store.harshalkudale.com"

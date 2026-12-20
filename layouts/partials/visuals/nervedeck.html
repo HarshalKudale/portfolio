@@ -1,0 +1,19 @@
+<div class="vz vz-nervedeck">
+  <svg class="vn-wheel" viewBox="-110 -110 220 220" focusable="false">
+    <g class="vn-ring outer">
+      {{- range $i := seq 0 7 }}
+      <path class="slice s{{ $i }}" transform="rotate({{ mul $i 45 }})" d="M 0 -100 A 100 100 0 0 1 70.7 -70.7 L 42.4 -42.4 A 60 60 0 0 0 0 -60 Z"/>
+      {{- end }}
+    </g>
+    <g class="vn-ring inner">
+      {{- range $i := seq 0 3 }}
+      <path class="slice t{{ $i }}" transform="rotate({{ mul $i 90 }})" d="M 0 -54 A 54 54 0 0 1 54 0 L 28 0 A 28 28 0 0 0 0 -28 Z"/>
+      {{- end }}
+    </g>
+    <circle class="vn-hub" r="22"/>
+    <text class="vn-hub-label mono" y="4">⌘⇧K</text>
+  </svg>
+  <div class="vn-phone" >
+    <div class="vn-keys">{{ range seq 9 }}<i></i>{{ end }}</div>
+  </div>
+</div>

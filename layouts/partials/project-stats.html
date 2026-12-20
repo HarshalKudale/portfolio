@@ -1,0 +1,7 @@
+{{- /* Live GitHub numbers, filled in by main.js only when the API answers. Nothing shows otherwise. */ -}}
+{{- with .Params.github -}}
+<p class="gh-stats" data-gh="{{ .owner }}/{{ .repo }}" hidden>
+  <span class="gh-stat" data-gh-stars hidden>{{ partial "icon.html" (dict "name" "star" "size" 13) }}<span class="gh-num"></span><span class="visually-hidden"> stars on GitHub</span></span>
+  <span class="gh-stat" data-gh-downloads hidden>{{ partial "icon.html" (dict "name" "download" "size" 13) }}<span class="gh-num"></span><span class="visually-hidden"> downloads from GitHub releases</span></span>
+</p>
+{{- end -}}

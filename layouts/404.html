@@ -1,19 +1,11 @@
 {{ define "main" }}
-<div data-pagefind-ignore="all" class="not-found-container">
-    <span class="not-found-code">404</span>
-    <h1 class="not-found-title">Page not found</h1>
-    <p class="not-found-text">
-        The link you followed doesn't exist, was moved, or is under construction.
-    </p>
-    <div class="not-found-actions">
-        <a href="/" class="btn btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Back to Home</span>
-        </a>
-        <a href="/projects/" class="btn btn-secondary">Explore Projects</a>
-    </div>
-</div>
+<section class="hero hero-404" aria-labelledby="nf-title">
+  <div class="hero-sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div></div>
+  <div class="nf-copy wrap">
+    <h1 id="nf-title" class="page-title">Lost in the hills.</h1>
+    <p class="page-lede">This page doesn't exist, or it has moved.</p>
+    <p class="link-row"><a href="/" class="btn btn-light">Back home</a> <a href="/projects/" class="u-link u-link-light">Projects</a> <a href="/posts/" class="u-link u-link-light">Writing</a></p>
+  </div>
+  <div class="hero-land" aria-hidden="true">{{ partial "hills.html" (dict) }}</div>
+</section>
 {{ end }}

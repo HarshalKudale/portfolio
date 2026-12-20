@@ -28,6 +28,14 @@ categories:
       - "MySQL"
       - "PostgreSQL"
       - "MongoDB"
+  - name: "Side projects"
+    icon: "tool"
+    items:
+      - "Rust"
+      - "Tauri"
+      - "Python"
+      - "Cloudflare Workers"
+      - "Hono"
   - name: "DevOps & Tooling"
     icon: "tool"
     items:
