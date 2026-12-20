@@ -5,78 +5,68 @@
 {{- $more := where $projects "Params.featured" "!=" true -}}
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-grid"></div>
-    <div class="hero-glow hero-glow-a"></div>
-    <div class="hero-glow hero-glow-b"></div>
-    {{ partial "hero-graph.html" . }}
+  <div class="hero-sky" aria-hidden="true">
+    <div class="stars" data-parallax="0.5"></div>
+    <div class="sun" data-parallax="0.38"></div>
   </div>
-
-  <div class="wrap hero-inner">
-    <p class="eyebrow reveal" style="--d:0">
-      <span class="status-dot" aria-hidden="true"></span>
-      {{ $profile.title }} · {{ $profile.location }}
-    </p>
-    <h1 id="hero-title" class="hero-title">
-      <span class="line reveal" style="--d:1">Harshal Kudale</span>
-      <span class="line hero-sub reveal" style="--d:2">I build <span class="gradient-text">developer tools</span><br class="br-wide"> that humans and AI agents use.</span>
-    </h1>
-    <p class="hero-lede reveal" style="--d:3">
-      Backend and full-stack engineer working in Java, Spring Boot and React.
-      In my own time I ship open-source tools in Rust, TypeScript and Python:
-      an API workspace, a code map for coding agents, a webhook inbox and a desktop control deck.
-    </p>
-
-    <div class="hero-ticker reveal" style="--d:4" aria-hidden="true">
-      <span class="mono ticker-prompt">$</span>
-      <span class="mono ticker-text" data-rotate='["bifurc status","gw callers OrderService.place","curl -X POST …/v1/in/inbox","nervedeck: overlay hotkey pressed"]'>bifurc status</span><span class="caret"></span>
+  <h1 id="hero-title" class="hero-name" data-parallax="0.3">
+    <span class="hero-hi">Hi, I'm</span>
+    <span class="hero-first">Harshal</span>
+    <span class="hero-last">Kudale</span>
+  </h1>
+  <div class="hero-land" aria-hidden="true">
+    {{ partial "hills.html" (dict) }}
+  </div>
+  <div class="hero-foot">
+    <div class="wrap hero-foot-inner">
+      <p class="hero-line">I write Java and Spring&nbsp;Boot for a living, and build open-source tools for developers on the side.</p>
+      <p class="hero-place">{{ partial "icon.html" (dict "name" "pin" "size" 16) }} {{ $profile.location }}</p>
+      <a href="#about" class="scroll-cue"><span>Scroll</span><span class="scroll-line" aria-hidden="true"></span></a>
     </div>
-
-    <div class="hero-actions reveal" style="--d:5">
-      <a href="#projects" class="btn btn-primary">See the projects {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}</a>
-      <a href="/HarshalKudale.pdf" class="btn btn-ghost">{{ partial "icon.html" (dict "name" "file" "size" 16) }} Resume <span class="visually-hidden">(PDF)</span></a>
-      <a href="{{ site.Params.github }}" class="btn btn-ghost" rel="me">{{ partial "icon.html" (dict "name" "github" "size" 16) }} GitHub</a>
-      <a href="{{ site.Params.linkedin }}" class="btn btn-ghost" rel="me">{{ partial "icon.html" (dict "name" "linkedin" "size" 16) }} LinkedIn</a>
-    </div>
-
-    <dl class="hero-stats reveal" style="--d:6">
-      <div><dt>Years building software</dt><dd><span data-count="4">4</span>+</dd></div>
-      <div><dt>Side projects shipped</dt><dd><span data-count="{{ len $projects }}">{{ len $projects }}</span></dd></div>
-      <div><dt>Apps on the Microsoft Store</dt><dd><span data-count="2">2</span></dd></div>
-      <div><dt>CGPA, B.E. Computer Science</dt><dd>9.33</dd></div>
-    </dl>
   </div>
 </section>
 
-<section id="projects" class="section projects-section" aria-labelledby="projects-title">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="kicker mono">01 · Projects</p>
-      <h2 id="projects-title" class="section-title">Things I've built and shipped</h2>
-      <p class="section-lede">Each one started as a problem I had myself. The source for every one of them is on GitHub.</p>
-    </header>
-
-    <div class="showcase">
-      {{ range $i, $p := $featured }}
-        {{ partial "project-feature.html" (dict "page" $p "index" $i) }}
-      {{ end }}
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <h2 id="about-title" class="label">About</h2>
+    <div class="about-text">
+      <p class="statement reveal-words">I'm a senior full-stack developer in Pune. Most days I build backend systems: <em>microservices</em>, <em>event-driven workflows</em> and the plumbing between them.</p>
+      <p class="about-more reveal">Outside work I build tools for other developers. An API workspace that treats localhost as a first-class place. A map of a codebase that coding agents can read in a few hundred tokens. A webhook inbox that doesn't need an email account. A control deck for my desktop. All of them are open source.</p>
+      <ul class="about-links reveal" role="list">
+        <li><a href="/HarshalKudale.pdf" class="u-link">Read my résumé <span class="visually-hidden">(PDF)</span></a></li>
+        <li><a href="{{ site.Params.github }}" class="u-link" rel="me">GitHub</a></li>
+        <li><a href="{{ site.Params.linkedin }}" class="u-link" rel="me">LinkedIn</a></li>
+      </ul>
     </div>
-
-    {{ with $more }}
-    <h3 class="sub-title reveal">Smaller tools</h3>
-    <ul class="card-grid" role="list">
-      {{ range . }}
-      <li class="reveal">{{ partial "project-card.html" . }}</li>
-      {{ end }}
-    </ul>
-    {{ end }}
-
-    <p class="section-more reveal"><a href="/projects/" class="link-arrow">All projects, with details {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}</a></p>
+  </div>
+  <div class="band" aria-hidden="true">
+    <p class="band-track" data-drift="-0.35">Java · Spring Boot · Rust · TypeScript · React · RabbitMQ · Cloudflare Workers · Python · Tauri · MySQL · MongoDB · Docker · Java · Spring Boot · Rust · TypeScript · React · RabbitMQ ·</p>
   </div>
 </section>
 
-{{ partial "skills.html" . }}
+<div id="work" class="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="visually-hidden">Selected work</h2>
+  {{ range $i, $p := $featured }}
+    {{ partial "project-feature.html" (dict "page" $p "index" $i "total" (len $featured)) }}
+  {{ end }}
+
+  {{ with $more }}
+  <section class="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <h3 id="more-title" class="label label-light">Also made</h3>
+      <ul class="row-list" role="list">
+        {{ range . }}
+        <li class="reveal">{{ partial "project-row.html" (dict "page" . "level" 4) }}</li>
+        {{ end }}
+      </ul>
+      <p class="more-all"><a href="/projects/" class="u-link u-link-light">Every project, with the details</a></p>
+    </div>
+  </section>
+  {{ end }}
+</div>
+
 {{ partial "experience.html" . }}
+{{ partial "skills.html" . }}
 {{ partial "blog.html" . }}
 {{ partial "connect.html" . }}
 {{ end }}

@@ -1,14 +1,8 @@
-<article class="post-card" data-spotlight data-tags="{{ with .Params.tags }}{{ delimit . "," | lower }}{{ end }}">
-  <p class="post-card-meta mono">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-    <span aria-hidden="true">·</span>
-    <span>{{ .ReadingTime }} min read</span>
-  </p>
-  <h3 class="post-card-title"><a href="{{ .RelPermalink }}" class="stretched">{{ .Title }}</a></h3>
-  <p class="post-card-excerpt">{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 150 }}{{ end }}</p>
-  {{ with .Params.tags }}
-  <ul class="tag-list" role="list" aria-label="Tags">
-    {{ range first 4 . }}<li>#{{ . }}</li>{{ end }}
-  </ul>
-  {{ end }}
+<article class="post-row" data-tags="{{ with .Params.tags }}{{ delimit . "," | lower }}{{ end }}">
+  <p class="post-row-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></p>
+  <div class="post-row-main">
+    <h3 class="post-row-title"><a href="{{ .RelPermalink }}" class="stretched">{{ .Title }}</a></h3>
+    <p class="post-row-text">{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 150 }}{{ end }}</p>
+  </div>
+  <p class="post-row-meta">{{ .ReadingTime }} min read</p>
 </article>

@@ -1,48 +1,36 @@
 {{- $profile := site.Data.profile -}}
-<section id="contact" class="section contact-section" aria-labelledby="contact-title">
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact-sky" aria-hidden="true"><div class="stars" data-parallax="0.15"></div><div class="moon" data-parallax="0.25"></div></div>
   <div class="wrap contact-grid">
-    <div class="contact-intro reveal">
-      <p class="kicker mono">05 · Contact</p>
-      <h2 id="contact-title" class="section-title">Let's talk</h2>
-      <p class="section-lede">About microservices, developer tools like Bifurc, engineering opportunities, or just to say hello.</p>
-
-      <ul class="contact-list" role="list">
-        <li>
-          {{ partial "icon.html" (dict "name" "mail" "size" 18) }}
-          <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>
-          <button type="button" class="icon-btn icon-btn-sm" data-copy="{{ $profile.email }}" aria-label="Copy email address">{{ partial "icon.html" (dict "name" "copy" "size" 15) }}</button>
-        </li>
-        <li>{{ partial "icon.html" (dict "name" "pin" "size" 18) }}<span>{{ $profile.location }} <span class="muted">(IST, UTC+5:30)</span></span></li>
-        <li><span class="status-dot" aria-hidden="true"></span><span>Open for senior engineering roles and collaboration</span></li>
-      </ul>
-
-      <ul class="link-row" role="list">
-        <li><a class="btn btn-sm btn-outline" href="{{ site.Params.github }}" rel="me">{{ partial "icon.html" (dict "name" "github" "size" 15) }} GitHub</a></li>
-        <li><a class="btn btn-sm btn-outline" href="{{ site.Params.linkedin }}" rel="me">{{ partial "icon.html" (dict "name" "linkedin" "size" 15) }} LinkedIn</a></li>
-        <li><a class="btn btn-sm btn-outline" href="/HarshalKudale.pdf">{{ partial "icon.html" (dict "name" "file" "size" 15) }} Resume <span class="visually-hidden">(PDF)</span></a></li>
-      </ul>
+    <div class="contact-intro">
+      <h2 id="contact-title" class="contact-title reveal">Say hello.</h2>
+      <p class="contact-lede reveal">About microservices, developer tools, engineering opportunities, or anything you saw here. I'm open to senior engineering roles and collaboration.</p>
+      <p class="contact-mail reveal">
+        <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>
+        <button type="button" class="copy-btn" data-copy="{{ $profile.email }}">Copy <span class="visually-hidden">email address</span></button>
+      </p>
+      <p class="contact-place reveal">{{ $profile.location }} · IST, UTC+5:30</p>
     </div>
 
     <form class="contact-form reveal" id="contact-form" novalidate aria-describedby="contact-form-note">
-      <p id="contact-form-note" class="muted form-note">All fields are required.</p>
-      <div class="form-row">
-        <div class="field">
-          <label for="cf-name">Name</label>
-          <input id="cf-name" type="text" name="name" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="cf-email">Email</label>
-          <input id="cf-email" type="email" name="email" autocomplete="email" required>
-        </div>
+      <p id="contact-form-note" class="form-note">All fields are required.</p>
+      <div class="field">
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" type="text" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="cf-email">Your email</label>
+        <input id="cf-email" type="email" name="email" autocomplete="email" required>
       </div>
       <div class="field">
         <label for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" rows="5" required></textarea>
+        <textarea id="cf-message" name="message" rows="4" required></textarea>
       </div>
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Send message {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}</button>
+        <button type="submit" class="btn btn-light">Send message</button>
         <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
       </div>
     </form>
   </div>
+  <div class="contact-land" aria-hidden="true">{{ partial "hills.html" (dict "far" "0.1" "mid" "0.06" "near" "0.02") }}</div>
 </section>

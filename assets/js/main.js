@@ -4,7 +4,6 @@
 
   var doc = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -20,40 +19,15 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
   }
 
-  /* ---------- Theme ---------- */
-  function setTheme(theme, persist) {
-    doc.dataset.theme = theme;
-    if (persist) { try { localStorage.setItem('theme', theme); } catch (e) { /* private mode */ } }
-    $$('[data-theme-toggle]').forEach(function (btn) {
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    });
-    var frame = $('iframe.giscus-frame');
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
-    }
-  }
-  function initTheme() {
-    setTheme(doc.dataset.theme === 'light' ? 'light' : 'dark', false);
-    $$('[data-theme-toggle]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setTheme(doc.dataset.theme === 'dark' ? 'light' : 'dark', true);
-      });
-    });
-  }
-
   /* ---------- Header: scrolled state, progress bar, mobile menu ---------- */
   function initHeader() {
     var header = $('#site-header');
-    var bar = $('.scroll-progress');
     var ticking = false;
     function onScroll() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        var y = window.scrollY;
-        var max = doc.scrollHeight - window.innerHeight;
-        if (header) header.classList.toggle('is-scrolled', y > 8);
-        if (bar) bar.style.setProperty('--progress', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.6);
         ticking = false;
       });
     }
@@ -66,6 +40,7 @@
     function close(focusToggle) {
       menu.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
+      header.classList.remove('menu-open');
       if (focusToggle) toggle.focus();
     }
     toggle.addEventListener('click', function () {
@@ -73,6 +48,7 @@
       if (open) { close(false); return; }
       menu.hidden = false;
       toggle.setAttribute('aria-expanded', 'true');
+      header.classList.add('menu-open');
       var first = $('a', menu);
       if (first) first.focus();
     });
@@ -87,7 +63,7 @@
   function initNavSpy() {
     if (!('IntersectionObserver' in window)) return;
     var links = $$('.nav-link[href^="/#"]');
-    if (!links.length || !$('#projects')) return;
+    if (!links.length || !$('#work')) return;
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(2)] = a; });
     var io = new IntersectionObserver(function (entries) {
@@ -125,73 +101,68 @@
     liveEls.forEach(function (el) { live.observe(el); });
   }
 
-  /* ---------- Count-up numbers in the hero ---------- */
-  function initCounters() {
+  /* ---------- Parallax layers and drifting text ---------- */
+  function initParallax() {
     if (reduceMotion.matches) return;
-    $$('[data-count]').forEach(function (el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      if (!target) return;
-      var start = null;
-      var dur = 1100 + target * 60;
-      el.textContent = '0';
-      function step(t) {
-        if (!start) start = t;
-        var p = Math.min(1, (t - start) / dur);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
-      }
-      setTimeout(function () { requestAnimationFrame(step); }, 500);
+    var layers = $$('[data-parallax]').map(function (el) {
+      return { el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0, host: el.closest('section, header') || el.parentNode, frame: el.classList.contains('visual-frame') };
     });
-  }
-
-  /* ---------- Typed ticker in the hero (decorative, aria-hidden) ---------- */
-  function initTicker() {
-    var el = $('[data-rotate]');
-    if (!el || reduceMotion.matches) return;
-    var words;
-    try { words = JSON.parse(el.getAttribute('data-rotate')); } catch (e) { return; }
-    var i = 0, pos = words[0].length, deleting = true, pauseUntil = performance.now() + 1800;
-    function tick(now) {
-      if (now < pauseUntil) { requestAnimationFrame(tick); return; }
-      var word = words[i];
-      if (deleting) {
-        pos--;
-        if (pos <= 0) { deleting = false; i = (i + 1) % words.length; pauseUntil = now + 250; }
-      } else {
-        pos++;
-        if (pos >= words[i].length) { deleting = true; pauseUntil = now + 2200; }
-      }
-      el.textContent = words[i].slice(0, Math.max(0, pos)) || '\u00a0';
-      setTimeout(function () { requestAnimationFrame(tick); }, deleting ? 22 : 45);
+    var drifts = $$('[data-drift]').map(function (el) {
+      return { el: el, speed: parseFloat(el.getAttribute('data-drift')) || 0, ghost: el.classList.contains('chapter-ghost') };
+    });
+    if (!layers.length && !drifts.length) return;
+    var vh = window.innerHeight, ticking = false;
+    function update() {
+      ticking = false;
+      layers.forEach(function (l) {
+        var r = l.host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        // The hero moves with the page; other layers move around the middle of the screen.
+        var y = l.host.classList.contains('hero') ? -r.top * l.speed : (r.top + r.height / 2 - vh / 2) * l.speed;
+        l.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)' + (l.frame ? ' rotate(var(--tilt))' : '');
+      });
+      drifts.forEach(function (d) {
+        var r = d.el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var x = (r.top - vh / 2) * d.speed;
+        d.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (d.ghost ? '-50%' : '0') + ',0)';
+      });
     }
-    requestAnimationFrame(tick);
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { vh = window.innerHeight; onScroll(); });
+    update();
   }
 
-  /* ---------- Tilt + spotlight on pointer devices ---------- */
-  function initPointerFx() {
-    if (!finePointer.matches || reduceMotion.matches) return;
-    $$('[data-tilt]').forEach(function (wrap) {
-      var frame = $('.visual-frame', wrap);
-      if (!frame) return;
-      wrap.addEventListener('pointermove', function (e) {
-        var r = wrap.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        frame.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-        frame.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
-        frame.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        frame.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  /* ---------- A statement that lights up word by word as you scroll ---------- */
+  function initWordReveal() {
+    if (reduceMotion.matches) return;
+    $$('.reveal-words').forEach(function (p) {
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      var texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach(function (t) {
+        var frag = document.createDocumentFragment();
+        t.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.textContent = part;
+          frag.appendChild(w);
+        });
+        t.parentNode.replaceChild(frag, t);
       });
-      wrap.addEventListener('pointerleave', function () {
-        frame.style.setProperty('--rx', '0deg');
-        frame.style.setProperty('--ry', '0deg');
-      });
-    });
-    $$('[data-spotlight]').forEach(function (card) {
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
+      var words = $$('.w', p), ticking = false;
+      function update() {
+        ticking = false;
+        var r = p.getBoundingClientRect(), vh = window.innerHeight;
+        var progress = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
+        var n = Math.round(progress * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('is-on', i < n); });
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
     });
   }
 
@@ -361,13 +332,11 @@
   }
 
   function init() {
-    initTheme();
     initHeader();
     initNavSpy();
     initReveal();
-    initCounters();
-    initTicker();
-    initPointerFx();
+    initParallax();
+    initWordReveal();
     initGitHubStats();
     initCopy();
     initPostFilter();

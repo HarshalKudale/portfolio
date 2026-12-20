@@ -1,43 +1,29 @@
 {{- $p := .page -}}
-{{- $flip := modBool .index 2 | not -}}
-<article class="feature reveal accent-{{ $p.Params.accent }}{{ if $flip }} is-flipped{{ end }}" aria-labelledby="feat-{{ $p.File.ContentBaseName }}">
-  <div class="feature-visual" data-tilt aria-hidden="true">
-    <div class="visual-frame">
-      {{ partial (printf "visuals/%s.html" $p.Params.visual) $p }}
-    </div>
-  </div>
+<section class="chapter accent-{{ $p.Params.accent }}" aria-labelledby="ch-{{ $p.File.ContentBaseName }}">
+  <p class="chapter-ghost" aria-hidden="true" data-drift="{{ if modBool .index 2 }}-0.25{{ else }}0.25{{ end }}">{{ $p.Title }} {{ $p.Title }}</p>
+  <div class="wrap chapter-grid">
+    <div class="chapter-copy">
+      <p class="chapter-kicker reveal">{{ $p.Params.format }}</p>
+      <h3 class="chapter-title reveal" id="ch-{{ $p.File.ContentBaseName }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+      <p class="chapter-tagline reveal">{{ $p.Params.tagline }}</p>
 
-  <div class="feature-body">
-    <p class="feature-meta mono">
-      <span class="feature-index">0{{ add .index 1 }}</span>
-      <span>{{ $p.Params.format }}</span>
-    </p>
-    <h3 class="feature-title" id="feat-{{ $p.File.ContentBaseName }}">
-      <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-    </h3>
-    <p class="feature-tagline">{{ $p.Params.tagline }}</p>
-
-    {{ with $p.Params.proof }}
-    <ul class="proof-grid" role="list">
-      {{ range . }}
-      <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
+      {{ with $p.Params.proof }}
+      <dl class="proof reveal">
+        {{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}
+      </dl>
       {{ end }}
-    </ul>
-    {{ end }}
 
-    {{ with $p.Params.benchmark }}
-    {{ partial "benchmark.html" . }}
-    {{ end }}
+      {{ with $p.Params.benchmark }}{{ partial "benchmark.html" . }}{{ end }}
 
-    <ul class="tech-list" role="list" aria-label="Built with">
-      {{ range $p.Params.tech }}<li>{{ . }}</li>{{ end }}
-    </ul>
-
-    {{ partial "project-stats.html" $p }}
-
-    <div class="feature-actions">
-      {{ partial "project-links.html" $p }}
-      <a href="{{ $p.RelPermalink }}" class="link-arrow">How it works<span class="visually-hidden">: {{ $p.Title }}</span> {{ partial "icon.html" (dict "name" "arrow-right" "size" 15) }}</a>
+      <p class="chapter-tech reveal"><span class="visually-hidden">Built with: </span>{{ delimit $p.Params.tech " · " }}</p>
+      {{ partial "project-stats.html" $p }}
+      <div class="chapter-actions reveal">
+        {{ partial "project-links.html" $p }}
+        <a href="{{ $p.RelPermalink }}" class="u-link">The full story<span class="visually-hidden"> of {{ $p.Title }}</span></a>
+      </div>
+    </div>
+    <div class="chapter-visual" aria-hidden="true">
+      <div class="visual-frame" data-parallax="-0.08">{{ partial (printf "visuals/%s.html" $p.Params.visual) $p }}</div>
     </div>
   </div>
-</article>
+</section>

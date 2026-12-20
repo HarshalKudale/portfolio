@@ -1,6 +1,6 @@
 # harshalkudale.com
 
-Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework, no web fonts).
+Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework). One web font: Archivo, from Google Fonts.
 
 ## Run it
 
@@ -25,10 +25,11 @@ hugo --gc --minify   # production build into public/
 
 Create `content/projects/<name>/index.md` with `title`, `weight` (order), `tagline`, `description`, `format`, `tech`, `links`
 and optionally `featured: true` (big showcase on the home page), `proof`, `features`, `benchmark`, `github: { owner, repo }`
-(live stars and release downloads, shown only when GitHub answers), `accent` (`teal`, `violet`, `amber`, `pink`, `orange`, `sky`)
+(live stars and release downloads, shown only when GitHub answers), `accent` (the chapter colour: `teal`, `violet`, `amber`, `pink`, `orange`, `sky`)
 and `visual` (a partial in `layouts/partials/visuals/`).
 
 ## Accessibility and motion
 
-Skip link, semantic landmarks, labelled form fields, visible focus rings, AA contrast in both themes. All animation stops under
-`prefers-reduced-motion: reduce`, and project animations only run while they're on screen.
+Skip link, semantic landmarks, labelled form fields, visible focus rings, AA contrast on every section colour. Parallax layers use
+`data-parallax` (vertical) and `data-drift` (horizontal) with a speed. All of it, and every animation, stops under
+`prefers-reduced-motion: reduce`; project animations only run while they're on screen.

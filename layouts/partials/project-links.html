@@ -1,8 +1,7 @@
-{{- /* Context: project page. Renders its links as buttons. */ -}}
 <ul class="link-row" role="list">
   {{- range .Params.links }}
   <li>
-    <a href="{{ .url }}" class="btn btn-sm {{ if .primary }}btn-primary{{ else }}btn-outline{{ end }}">
+    <a href="{{ .url }}" class="{{ if .primary }}btn{{ else }}chip-link{{ end }}">
       {{- if eq .icon "github" }}{{ partial "icon.html" (dict "name" "github" "size" 15) }}{{ end -}}
       <span>{{ .label }}</span>
       {{- if ne .icon "github" }}{{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}{{ end -}}

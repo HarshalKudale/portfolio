@@ -1,36 +1,31 @@
 {{- $experience := site.Data.experience -}}
 {{- $education := site.Data.education -}}
-<section id="experience" class="section experience-section" aria-labelledby="experience-title">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="kicker mono">03 · Experience</p>
-      <h2 id="experience-title" class="section-title">Where I've worked and studied</h2>
-    </header>
-
-    <ol class="timeline" role="list">
+<section id="experience" class="paper-section" aria-labelledby="experience-title">
+  <div class="wrap split">
+    <h2 id="experience-title" class="label">Experience</h2>
+    <ol class="career" role="list">
       {{- range $experience }}
-      <li class="timeline-item reveal">
-        <div class="timeline-when mono">{{ .period }}</div>
-        <article class="timeline-card">
-          <h3 class="timeline-role">{{ .role }}</h3>
-          <p class="timeline-org">{{ .company }} <span class="muted">· {{ .location }}</span></p>
-          <ul class="timeline-points">
+      <li class="career-item reveal">
+        <p class="career-when">{{ .period }}</p>
+        <div>
+          <h3 class="career-role">{{ .role }}</h3>
+          <p class="career-org">{{ .company }}, {{ .location }}</p>
+          <ul class="career-points">
             {{- range .highlights }}<li>{{ . }}</li>{{ end }}
           </ul>
-          {{ with .skills }}<ul class="tech-list tech-list-sm" role="list" aria-label="Technologies">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-        </article>
+        </div>
       </li>
       {{- end }}
       {{- range $education }}
-      <li class="timeline-item reveal">
-        <div class="timeline-when mono">{{ .period }}</div>
-        <article class="timeline-card">
-          <h3 class="timeline-role">{{ .degree }}</h3>
-          <p class="timeline-org">{{ .institution }} <span class="muted">· {{ .location }}</span></p>
-          <ul class="timeline-points">
+      <li class="career-item reveal">
+        <p class="career-when">{{ .period }}</p>
+        <div>
+          <h3 class="career-role">{{ .degree }}</h3>
+          <p class="career-org">{{ .institution }}, {{ .location }}</p>
+          <ul class="career-points">
             {{- range .highlights }}<li>{{ . }}</li>{{ end }}
           </ul>
-        </article>
+        </div>
       </li>
       {{- end }}
     </ol>

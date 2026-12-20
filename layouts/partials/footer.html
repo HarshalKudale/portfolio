@@ -1,15 +1,11 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <p class="footer-name">Harshal Kudale</p>
-      <p class="muted">Software developer in Pune, India. Building open-source developer tools.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <ul>
+    <p>© {{ now.Year }} Harshal Kudale</p>
+    <nav aria-label="Footer">
+      <ul role="list">
         <li><a href="/projects/">Projects</a></li>
         <li><a href="/posts/">Writing</a></li>
         <li><a href="/posts/index.xml">RSS</a></li>
-        <li><a href="/HarshalKudale.pdf">Resume (PDF)</a></li>
         <li><a href="{{ site.Params.github }}" rel="me">GitHub</a></li>
         <li><a href="{{ site.Params.linkedin }}" rel="me">LinkedIn</a></li>
         {{- range site.Data.links.personal }}{{ if hasPrefix .url "http" }}
@@ -17,9 +13,5 @@
         {{- end }}{{ end }}
       </ul>
     </nav>
-  </div>
-  <div class="wrap footer-bottom">
-    <p class="muted">© {{ now.Year }} Harshal Kudale. Built with Hugo and plain CSS.</p>
-    <a href="#main" class="back-top">Back to top {{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}</a>
   </div>
 </footer>

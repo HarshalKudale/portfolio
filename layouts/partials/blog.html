@@ -1,19 +1,16 @@
 {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
 {{- with $posts }}
-<section id="writing" class="section writing-section" aria-labelledby="writing-title">
-  <div class="wrap">
-    <header class="section-head section-head-row reveal">
-      <div>
-        <p class="kicker mono">04 · Writing</p>
-        <h2 id="writing-title" class="section-title">Notes from the workbench</h2>
-      </div>
-      <a href="/posts/" class="link-arrow">All articles {{ partial "icon.html" (dict "name" "arrow-right" "size" 15) }}</a>
-    </header>
-    <ul class="post-grid" role="list">
-      {{- range first 3 . }}
-      <li class="reveal">{{ partial "post-card.html" . }}</li>
-      {{- end }}
-    </ul>
+<section id="writing" class="ink-section" aria-labelledby="writing-title">
+  <div class="wrap split">
+    <h2 id="writing-title" class="label label-light">Writing</h2>
+    <div>
+      <ul class="post-rows" role="list">
+        {{- range first 3 . }}
+        <li class="reveal">{{ partial "post-card.html" . }}</li>
+        {{- end }}
+      </ul>
+      <p class="more-all"><a href="/posts/" class="u-link u-link-light">All articles</a></p>
+    </div>
   </div>
 </section>
 {{- end }}

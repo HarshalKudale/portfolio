@@ -1,15 +1,14 @@
 {{ define "main" }}
-<div class="page-hero">
+<header class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Tags</li></ol></nav>
     <h1 class="page-title">Tags</h1>
   </div>
-</div>
-<section class="section section-tight" aria-label="Tags">
+</header>
+<section class="paper-section paper-section-tight" aria-labelledby="tag-list-title">
   <div class="wrap">
-    <ul class="chip-list chip-list-lg" role="list">
-      {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="muted">{{ .Count }}</span></a></li>{{ end }}
-    </ul>
+    <h2 id="tag-list-title" class="visually-hidden">All tags</h2>
+    <ul class="tag-cloud" role="list">{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span>{{ .Count }}</span></a></li>{{ end }}</ul>
   </div>
 </section>
 {{ end }}
