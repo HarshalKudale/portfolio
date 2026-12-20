@@ -1,6 +1,6 @@
 ---
 title: "NerveDeck"
-weight: 4
+weight: 3
 featured: true
 visual: "nervedeck"
 accent: "pink"

@@ -1,6 +1,6 @@
 ---
 title: "PostSink"
-weight: 3
+weight: 2
 featured: true
 visual: "postsink"
 accent: "amber"

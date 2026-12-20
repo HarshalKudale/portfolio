@@ -1,6 +1,6 @@
 ---
 title: "graphwine"
-weight: 2
+weight: 4
 featured: true
 visual: "graphwine"
 accent: "violet"
