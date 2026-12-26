@@ -8,7 +8,7 @@
   "email" (printf "mailto:%s" site.Data.profile.email)
   "address" (dict "@type" "PostalAddress" "addressLocality" "Pune" "addressCountry" "IN")
   "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Savitribai Phule Pune University")
-  "knowsAbout" (slice "Java" "Spring Boot" "Microservices" "Event-driven architecture" "Rust" "TypeScript" "React" "Developer tools" "AI coding agents")
+  "knowsAbout" (slice "Full-stack development" "Web applications" "Desktop applications" "Microservices" "Event-driven architecture" "Developer tools" "AI coding agents")
   "sameAs" (slice site.Params.github site.Params.linkedin)
 -}}
 {{- $website := dict
@@ -26,7 +26,7 @@
   {{- range $i, $p := (where site.RegularPages "Section" "projects").ByWeight -}}
     {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) -}}
   {{- end -}}
-  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" (printf "%s, software developer" site.Title) "mainEntity" (dict "@id" (printf "%s#person" site.BaseURL))) -}}
+  {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" (printf "%s, full-stack engineer" site.Title) "mainEntity" (dict "@id" (printf "%s#person" site.BaseURL))) -}}
   {{- $graph = $graph | append (dict "@type" "ItemList" "name" "Projects" "itemListElement" $items) -}}
 {{- end -}}
 
@@ -41,7 +41,10 @@
     "author" (dict "@id" (printf "%s#person" site.BaseURL))
     "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
   -}}
-  {{- with .Params.github }}{{ $app = merge $app (dict "sameAs" (printf "https://github.com/%s/%s" .owner .repo)) }}{{ end -}}
+  {{- $same := slice -}}
+  {{- with .Params.website }}{{ $same = $same | append . }}{{ end -}}
+  {{- with .Params.github }}{{ $same = $same | append (printf "https://github.com/%s/%s" .owner .repo) }}{{ end -}}
+  {{- with $same }}{{ $app = merge $app (dict "sameAs" .) }}{{ end -}}
   {{- with .Params.license }}{{ $app = merge $app (dict "license" (printf "https://spdx.org/licenses/%s.html" .)) }}{{ end -}}
   {{- with .Params.tech }}{{ $app = merge $app (dict "keywords" (delimit . ", ")) }}{{ end -}}
   {{- $graph = $graph | append $app -}}

@@ -13,9 +13,9 @@ enableRobotsTXT = true
 
 # Parameters
 [params]
-  description = "Harshal Kudale is a senior full-stack developer in Pune who builds open-source developer tools: Bifurc, graphwine, PostSink and NerveDeck. Java, Spring Boot, Rust and TypeScript."
+  description = "Harshal Kudale is a senior full-stack engineer in Pune who also builds open-source developer tools: Bifurc, Storelit, PostSink, NerveDeck and graphwine."
   author = "Harshal Kudale"
-  jobTitle = "Senior Software Developer"
+  jobTitle = "Senior Full-Stack Engineer"
   ogImage = "/og.png"
   github = "https://github.com/HarshalKudale"
   linkedin = "https://www.linkedin.com/in/harshalkudale/"

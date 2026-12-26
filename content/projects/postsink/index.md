@@ -1,8 +1,9 @@
 ---
 title: "PostSink"
-weight: 2
+weight: 3
 featured: true
 visual: "postsink"
+scene: right
 accent: "amber"
 tagline: "An inbox for your contact forms and webhooks. No email account in the middle."
 description: "PostSink is an open-source, self-hosted inbox on Cloudflare Workers: anything that can POST to a URL lands in a mail-style inbox in your own Cloudflare account, and can be relayed to email, Discord, Slack, Telegram or ntfy."
@@ -25,8 +26,8 @@ features:
   - "Verified webhooks from GitHub, Stripe, Razorpay and anything following Standard Webhooks; failed signatures are kept in Spam with the reason."
   - "Installs as an app (PWA) with push notifications, on desktop and phone."
   - "Export to CSV or JSON, built in the browser."
+website: "https://postsink.com/"
 links:
-  - { label: "postsink.com", url: "https://postsink.com/", primary: true }
   - { label: "GitHub", url: "https://github.com/PostSink/postsink", icon: "github" }
 ---
 

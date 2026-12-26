@@ -1,11 +1,8 @@
+{{- /* The buttons of a project. Its website comes from "website" and shows the address; it is the main button unless a link is "primary". */ -}}
+{{- $links := .Params.links | default slice -}}
+{{- $main := where $links "primary" true -}}
 <ul class="link-row" role="list">
-  {{- range .Params.links }}
-  <li>
-    <a href="{{ .url }}" class="{{ if .primary }}btn{{ else }}chip-link{{ end }}">
-      {{- if eq .icon "github" }}{{ partial "icon.html" (dict "name" "github" "size" 15) }}{{ end -}}
-      <span>{{ .label }}</span>
-      {{- if ne .icon "github" }}{{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}{{ end -}}
-    </a>
-  </li>
-  {{- end }}
+  {{- range $main }}<li>{{ partial "project-link.html" (dict "link" . "main" true) }}</li>{{ end }}
+  {{- with .Params.website }}<li>{{ partial "project-link.html" (dict "link" (dict "label" (partial "address.html" .) "url" .) "main" (not $main)) }}</li>{{ end }}
+  {{- range $links }}{{ if not .primary }}<li>{{ partial "project-link.html" (dict "link" .) }}</li>{{ end }}{{ end }}
 </ul>

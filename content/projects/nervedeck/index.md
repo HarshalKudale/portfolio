@@ -1,8 +1,9 @@
 ---
 title: "NerveDeck"
-weight: 3
+weight: 4
 featured: true
 visual: "nervedeck"
+scene: left
 accent: "pink"
 tagline: "A hotkey overlay launcher and control deck, with your phone as a Stream Deck."
 description: "NerveDeck is a hotkey-triggered desktop overlay launcher and control deck for Windows, macOS and Linux. It runs Stream Deck protocol plugins, works with Stream Deck hardware, and turns your phone into a deck."
@@ -24,8 +25,9 @@ features:
   - "Profiles switch automatically based on the app in front, by process name or window title."
   - "Plugins are native executables built with the Rust SDK and talk to NerveDeck over a local WebSocket, using the Stream Deck plugin contract."
   - "Works with Stream Deck hardware and turns your phone into a deck."
+website: "https://nervedeck.github.io/"
 links:
-  - { label: "GitHub", url: "https://github.com/NerveDeck/nervedeck", icon: "github", primary: true }
+  - { label: "GitHub", url: "https://github.com/NerveDeck/nervedeck", icon: "github" }
   - { label: "Plugin SDK", url: "https://github.com/NerveDeck/nervedeck-sdk" }
 ---
 

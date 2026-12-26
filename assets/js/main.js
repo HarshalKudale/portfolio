@@ -27,7 +27,7 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        if (header) header.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.6);
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 40);
         ticking = false;
       });
     }
@@ -73,6 +73,8 @@
         if (en.isIntersecting) {
           links.forEach(function (l) { l.removeAttribute('aria-current'); });
           a.setAttribute('aria-current', 'true');
+        } else {
+          a.removeAttribute('aria-current');
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -101,36 +103,51 @@
     liveEls.forEach(function (el) { live.observe(el); });
   }
 
-  /* ---------- Parallax layers and drifting text ---------- */
+  /* ---------- Depth: layers move against each other with the scroll and, a little, with the mouse ---------- */
   function initParallax() {
     if (reduceMotion.matches) return;
     var layers = $$('[data-parallax]').map(function (el) {
-      return { el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0, host: el.closest('section, header') || el.parentNode, frame: el.classList.contains('visual-frame') };
+      return {
+        el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0, depth: parseFloat(el.getAttribute('data-depth')) || 0,
+        host: el.closest('section, header') || el.parentNode, frame: el.classList.contains('visual-frame')
+      };
     });
-    var drifts = $$('[data-drift]').map(function (el) {
-      return { el: el, speed: parseFloat(el.getAttribute('data-drift')) || 0, ghost: el.classList.contains('chapter-ghost') };
-    });
+    var drifts = $$('[data-drift]').map(function (el) { return { el: el, speed: parseFloat(el.getAttribute('data-drift')) || 0 }; });
     if (!layers.length && !drifts.length) return;
+    var REACH = 18;  // how far the nearest layer follows the mouse, in pixels
     var vh = window.innerHeight, ticking = false;
+    var mouse = { x: 0, y: 0, toX: 0, toY: 0 };
     function update() {
       ticking = false;
+      mouse.x += (mouse.toX - mouse.x) * 0.09;
+      mouse.y += (mouse.toY - mouse.y) * 0.09;
       layers.forEach(function (l) {
         var r = l.host.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) return;
         // The hero moves with the page; other layers move around the middle of the screen.
         var y = l.host.classList.contains('hero') ? -r.top * l.speed : (r.top + r.height / 2 - vh / 2) * l.speed;
-        l.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)' + (l.frame ? ' rotate(var(--tilt))' : '');
+        var x = -mouse.x * l.depth * REACH;
+        y -= mouse.y * l.depth * REACH * 0.6;
+        l.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (l.frame ? ' rotate(var(--tilt))' : '');
       });
       drifts.forEach(function (d) {
         var r = d.el.parentNode.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) return;
-        var x = (r.top - vh / 2) * d.speed;
-        d.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (d.ghost ? '-50%' : '0') + ',0)';
+        d.el.style.transform = 'translate3d(' + ((r.top - vh / 2) * d.speed).toFixed(1) + 'px,0,0)';
       });
+      if (Math.abs(mouse.toX - mouse.x) + Math.abs(mouse.toY - mouse.y) > 0.004) ask();
     }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { vh = window.innerHeight; onScroll(); });
+    function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', function () { vh = window.innerHeight; ask(); });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', function (e) {
+        mouse.toX = e.clientX / window.innerWidth * 2 - 1;
+        mouse.toY = e.clientY / vh * 2 - 1;
+        ask();
+      }, { passive: true });
+      doc.addEventListener('pointerleave', function () { mouse.toX = mouse.toY = 0; ask(); });
+    }
     update();
   }
 

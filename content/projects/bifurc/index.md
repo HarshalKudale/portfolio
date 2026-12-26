@@ -3,9 +3,10 @@ title: "Bifurc"
 weight: 1
 featured: true
 visual: "bifurc"
+scene: right
 accent: "teal"
 tagline: "The local-first workspace for your APIs and your localhost."
-description: "Bifurc is a native Rust desktop app, CLI and MCP server for developers who run services on their own machine: localhost domains, HTTPS capture, mocks and rewrites, and API requests, saved as files in git."
+description: "Bifurc is a native desktop app, CLI and MCP server for developers who run services on their own machine: localhost domains, HTTPS capture, mocks and rewrites, and API requests, saved as files in git."
 format: "Desktop app · CLI · MCP server"
 status: "Released"
 license: "AGPL-3.0"
@@ -25,10 +26,10 @@ features:
   - "Requests: REST, GraphQL, SOAP, gRPC, WebSocket, Socket.IO, SSE and an MCP client, with environments, scripts, flows and load tests."
   - "Git-backed workspaces: mappings, rules, requests, mocks and environments are files with history."
   - "CLI and MCP server with the same verbs as the app, built so AI coding agents can test APIs and stub frontends."
+website: "https://bifurc.github.io/"
 links:
   - { label: "Microsoft Store", url: "https://apps.microsoft.com/detail/9NCB4FDZZQPV", primary: true }
   - { label: "GitHub", url: "https://github.com/Bifurc/bifurc", icon: "github" }
-  - { label: "Website & docs", url: "https://bifurc.github.io/" }
   - { label: "Chrome extension", url: "https://chromewebstore.google.com/detail/dcifgipphabedoiemccjpocgiganpjhi" }
   - { label: "Firefox add-on", url: "https://addons.mozilla.org/firefox/addon/bifurc-companion/" }
 ---

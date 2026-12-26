@@ -1,6 +1,6 @@
 # harshalkudale.com
 
-Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework). One web font: Archivo, from Google Fonts.
+Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework). One web font: Archivo, served from `static/fonts`.
 
 ## Run it
 
@@ -15,8 +15,12 @@ hugo --gc --minify   # production build into public/
 | --- | --- |
 | Projects (one page each, home page showcase, structured data) | `content/projects/<name>/index.md` front matter |
 | Articles | `content/posts/<slug>/index.md` |
-| Experience, education, skills, profile | `data/*.yaml` |
-| Animated project visuals | `layouts/partials/visuals/<name>.html` + the "Project visuals" block in `assets/css/main.css` |
+| Experience, education, profile (and skills, not shown at the moment: `layouts/partials/skills.html`) | `data/*.yaml` |
+| Project scenes: the wall, then the things before it (`back`, `mid`, `fore`), and a small `card` for lists | `content/projects/<name>/scene/*.webp`, put together by `layouts/partials/scene.html` |
+| First screen: the five cords beside the name | `static/scenes/hero-{wide,tall}-*.webp`, put together by `layouts/partials/wire.html` |
+| Handset in the contact section, loose cable on the 404 page | `static/scenes/{phone,lost}-*.webp`, `layouts/partials/prop.html` |
+| Scripts that draw those pictures in Blender | `studio/` (not part of the site) |
+| Animated project visuals (on each project's page) | `layouts/partials/visuals/<name>.html` + the "Project visuals" block in `assets/css/main.css` |
 | Styles / scripts | `assets/css/main.css`, `assets/css/syntax.css`, `assets/js/main.js` |
 | SEO: meta, Open Graph, Twitter, JSON-LD | `layouts/partials/head.html`, `layouts/partials/schema.html` |
 | Social card and icons | `static/og.png`, `static/favicon.svg`, `static/*.png` |
@@ -24,12 +28,19 @@ hugo --gc --minify   # production build into public/
 ### Adding a project
 
 Create `content/projects/<name>/index.md` with `title`, `weight` (order), `tagline`, `description`, `format`, `tech`, `links`
-and optionally `featured: true` (big showcase on the home page), `proof`, `features`, `benchmark`, `github: { owner, repo }`
-(live stars and release downloads, shown only when GitHub answers), `accent` (the chapter colour: `teal`, `violet`, `amber`, `pink`, `orange`, `sky`)
-and `visual` (a partial in `layouts/partials/visuals/`).
+and optionally `website` (its own address: the main button, and shown under its name on the first screen), `featured: true` (big showcase on the home page), `proof`, `features`, `benchmark`, `github: { owner, repo }`
+(live stars and release downloads, shown only when GitHub answers), `accent` (the chapter colour: `teal`, `cobalt`, `violet`, `amber`, `pink`, `orange`, `sky`)
+`scene` (`left` or `right`: the side its 3D scene stands on; the pictures go in `scene/` beside `index.md`)
+and `visual` (a partial in `layouts/partials/visuals/`; it gets the page, so pictures can sit beside `index.md` as Storelit's do).
+
+### The first screen
+
+The name is real text. Beside it lie five cords, one for each featured project in its colour, as pictures placed in `em` of the name.
+The list below them comes from the featured projects: each links to its `website`, or to GitHub when it has none. After a change to
+which projects are featured, or to their colours, draw the cords again: see `studio/README.md`.
 
 ## Accessibility and motion
 
 Skip link, semantic landmarks, labelled form fields, visible focus rings, AA contrast on every section colour. Parallax layers use
-`data-parallax` (vertical) and `data-drift` (horizontal) with a speed. All of it, and every animation, stops under
+`data-parallax` (vertical) and `data-drift` (horizontal) with a speed, and `data-depth` for how far a layer follows the mouse. All of it, and every animation, stops under
 `prefers-reduced-motion: reduce`; project animations only run while they're on screen.

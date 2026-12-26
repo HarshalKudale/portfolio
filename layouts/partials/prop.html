@@ -1,0 +1,7 @@
+{{- /* One thing on the wall with its shadow, as two pictures that move against each other. Decorative.
+       "name" is the file in static/scenes, "w" and "h" its full size, "sizes" how wide the page shows it. */ -}}
+{{- $n := .name -}}{{- $half := div .w 2 -}}
+<div class="prop prop-{{ $n }}" aria-hidden="true">
+  <img src="/scenes/{{ $n }}-shade-{{ div .w 4 }}.webp" srcset="/scenes/{{ $n }}-shade-{{ div .w 4 }}.webp {{ div .w 4 }}w, /scenes/{{ $n }}-shade-{{ $half }}.webp {{ $half }}w" sizes="{{ .sizes }}" width="{{ .w }}" height="{{ .h }}" alt="" decoding="async"{{ if .lazy }} loading="lazy"{{ end }}>
+  <img data-parallax="-0.03" data-depth="0.6" src="/scenes/{{ $n }}-things-{{ $half }}.webp" srcset="/scenes/{{ $n }}-things-{{ $half }}.webp {{ $half }}w, /scenes/{{ $n }}-things-{{ .w }}.webp {{ .w }}w" sizes="{{ .sizes }}" width="{{ .w }}" height="{{ .h }}" alt="" decoding="async"{{ if .lazy }} loading="lazy"{{ end }}>
+</div>
