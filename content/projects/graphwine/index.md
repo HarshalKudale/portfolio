@@ -1,8 +1,9 @@
 ---
 title: "graphwine"
-weight: 4
+weight: 5
 featured: true
 visual: "graphwine"
+scene: right
 accent: "violet"
 tagline: "A map of every function in a service, linked by call stacks, for coding agents and people."
 description: "graphwine walks every call chain from every entry point of a backend service and merges them into one graph, so coding agents can answer who calls what, what an endpoint reaches and what a change affects in a few hundred tokens."
@@ -13,7 +14,7 @@ category: "DeveloperApplication"
 tech: ["Python", "tree-sitter", "Java / Spring Boot", "TypeScript / NestJS", "Claude Code"]
 github: { owner: "HarshalKudale", repo: "graphwine" }
 benchmark:
-  title: "ghostfolio API (NestJS), 14 questions, two runs each"
+  title: "ghostfolio API, 14 questions, two runs each"
   unit: "tokens used in total"
   note: "Every graphwine answer was correct. Numbers from the project's published benchmark."
   rows:
@@ -21,9 +22,9 @@ benchmark:
     - { name: "Graphify", value: 214, label: "214K tokens · 95 calls" }
     - { name: "grep", value: 268, label: "268K tokens · 122 calls" }
 proof:
-  - { value: "~½ the tokens", label: "of Graphify and grep on the Java benchmark" }
-  - { value: "14 / 14", label: "correct answers on the TypeScript benchmark" }
-  - { value: "2 stacks", label: "Java/Spring Boot and TS/JS" }
+  - { value: "~½ the tokens", label: "of Graphify and grep on the mall codebase" }
+  - { value: "14 / 14", label: "correct answers on the ghostfolio codebase" }
+  - { value: "Every entry point", label: "routes, listeners, jobs and main" }
   - { value: "File + line", label: "answers in a few hundred tokens" }
 features:
   - "Indexes every entry point: HTTP routes, listeners, jobs, beans and main, then follows each call chain down to the database, HTTP, queue and cache calls."

@@ -1,7 +1,8 @@
 ---
 title: "GTA6 Spoiler Shield"
-weight: 5
+weight: 6
 visual: "gta6"
+scene: right
 accent: "orange"
 tagline: "Hides, blurs or meme-swaps anything GTA 6 on every page, for PC players waiting on the PC release."
 description: "GTA6 Spoiler Shield is a browser extension that hides, blurs or meme-swaps anything GTA 6 on every page until the PC release. Works in Chrome, Edge, Brave and Firefox."

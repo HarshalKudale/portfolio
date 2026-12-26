@@ -1,11 +1,10 @@
 {{ define "main" }}
 <section class="hero hero-404" aria-labelledby="nf-title">
-  <div class="hero-sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div></div>
   <div class="nf-copy wrap">
-    <h1 id="nf-title" class="page-title">Lost in the hills.</h1>
+    <h1 id="nf-title" class="page-title">Not plugged in.</h1>
     <p class="page-lede">This page doesn't exist, or it has moved.</p>
-    <p class="link-row"><a href="/" class="btn btn-light">Back home</a> <a href="/projects/" class="u-link u-link-light">Projects</a> <a href="/posts/" class="u-link u-link-light">Writing</a></p>
+    <p class="link-row"><a href="/" class="btn">Back home</a> <a href="/projects/" class="u-link">Projects</a> <a href="/posts/" class="u-link">Writing</a></p>
   </div>
-  <div class="hero-land" aria-hidden="true">{{ partial "hills.html" (dict) }}</div>
+  {{ partial "prop.html" (dict "name" "lost" "w" 1800 "h" 1800 "sizes" "(max-aspect-ratio: 1/1) 108vw, 62vw") }}
 </section>
 {{ end }}

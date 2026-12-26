@@ -1,10 +1,9 @@
 {{- $profile := site.Data.profile -}}
 <section id="contact" class="contact" aria-labelledby="contact-title">
-  <div class="contact-sky" aria-hidden="true"><div class="stars" data-parallax="0.15"></div><div class="moon" data-parallax="0.25"></div></div>
   <div class="wrap contact-grid">
     <div class="contact-intro">
       <h2 id="contact-title" class="contact-title reveal">Say hello.</h2>
-      <p class="contact-lede reveal">About microservices, developer tools, engineering opportunities, or anything you saw here. I'm open to senior engineering roles and collaboration.</p>
+      <p class="contact-lede reveal">About a role, a product you're building, developer tools, or anything you saw here. I'm open to senior engineering roles and collaboration.</p>
       <p class="contact-mail reveal">
         <a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a>
         <button type="button" class="copy-btn" data-copy="{{ $profile.email }}">Copy <span class="visually-hidden">email address</span></button>
@@ -27,10 +26,10 @@
         <textarea id="cf-message" name="message" rows="4" required></textarea>
       </div>
       <div class="form-actions">
-        <button type="submit" class="btn btn-light">Send message</button>
+        <button type="submit" class="btn">Send message</button>
         <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
       </div>
     </form>
   </div>
-  <div class="contact-land" aria-hidden="true">{{ partial "hills.html" (dict "far" "0.1" "mid" "0.06" "near" "0.02") }}</div>
+  {{ partial "prop.html" (dict "name" "phone" "w" 2200 "h" 1320 "sizes" "(max-width: 900px) 130vw, 1000px" "lazy" true) }}
 </section>

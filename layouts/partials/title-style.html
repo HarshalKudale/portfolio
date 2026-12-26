@@ -1,0 +1,5 @@
+{{- /* Inline style for a project title: how long its longest word is, so CSS can fit it to the
+       column, and a name so it carries over between the home page and the project page. Context: a project page */ -}}
+{{- $chars := 1 -}}
+{{- range split .Title " " }}{{ $n := strings.RuneCount . }}{{ if gt $n $chars }}{{ $chars = $n }}{{ end }}{{ end -}}
+{{- return (printf "--chars: %d; view-transition-name: title-%s" $chars .File.ContentBaseName | safeCSS) -}}

@@ -1,0 +1,15 @@
+{{- /* A project's 3D scene: the wall with its shadows, then the things in front of it, each in its own layer so that
+       they move against each other. The files are in the project's scene/ folder. Decorative. */ -}}
+{{- $p := .page -}}
+{{- $lazy := not .eager -}}
+{{- $sizes := "(max-width: 900px) 108vw, (max-width: 1240px) 58vw, calc(50vw + 100px)" -}}
+<div class="scene scene-{{ $p.Params.scene }}" aria-hidden="true">
+  {{- range $layer := slice "back" "mid" "fore" }}
+  {{- $w := cond (eq $layer "back") (slice 800 1600) (slice 1000 2000) }}
+  {{- $small := $p.Resources.GetMatch (printf "scene/%s-%d.webp" $layer (index $w 0)) }}
+  {{- $large := $p.Resources.GetMatch (printf "scene/%s-%d.webp" $layer (index $w 1)) }}
+  {{- if and $small $large }}
+  <img class="scene-{{ $layer }}"{{ if eq $layer "mid" }} data-parallax="-0.04" data-depth="0.4"{{ else if eq $layer "fore" }} data-parallax="-0.1" data-depth="1"{{ end }} src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ index $w 0 }}w, {{ $large.RelPermalink }} {{ index $w 1 }}w" sizes="{{ $sizes }}" width="{{ index $w 1 }}" height="{{ div (mul (index $w 1) 4) 5 }}" alt="" decoding="async"{{ if $lazy }} loading="lazy"{{ end }}>
+  {{- end }}
+  {{- end }}
+</div>

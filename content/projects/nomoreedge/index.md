@@ -1,7 +1,8 @@
 ---
 title: "NoMoreEdge"
-weight: 6
+weight: 7
 visual: "nomoreedge"
+scene: right
 accent: "sky"
 tagline: "Sends the links Windows forces into Edge to the browser and search engine you actually use."
 description: "NoMoreEdge is an open-source Windows utility that redirects links Windows opens in Edge (search, widgets, Spotlight) to your default browser and search engine."

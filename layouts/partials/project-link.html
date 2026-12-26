@@ -1,0 +1,5 @@
+<a href="{{ .link.url }}" class="{{ if .main }}btn{{ else }}chip-link{{ end }}">
+  {{- if eq .link.icon "github" }}{{ partial "icon.html" (dict "name" "github" "size" 15) }}{{ end -}}
+  <span>{{ .link.label }}</span>
+  {{- if ne .link.icon "github" }}{{ partial "icon.html" (dict "name" "arrow-up-right" "size" 14) }}{{ end -}}
+</a>

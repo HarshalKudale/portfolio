@@ -1,0 +1,10 @@
+{{- /* The cords beside the name on the first screen: their shadow, then the cords. Decorative.
+       Measured in em of the name, see .wires in main.css; drawn by studio/wire.py. */ -}}
+{{- range $k := slice "shade" "things" }}
+{{- $w := cond (eq $k "shade") (slice 550 1100) (slice 1100 2200) }}
+{{- $t := cond (eq $k "shade") (slice 350 700) (slice 700 1400) }}
+<picture>
+  <source media="(max-aspect-ratio: 1/1)" srcset="/scenes/hero-tall-{{ $k }}-{{ index $t 0 }}.webp {{ index $t 0 }}w, /scenes/hero-tall-{{ $k }}-{{ index $t 1 }}.webp {{ index $t 1 }}w" sizes="69vw" width="{{ index $t 1 }}" height="{{ div (mul (index $t 1) 6) 11 }}">
+  <img class="wire wire-{{ $k }}" src="/scenes/hero-wide-{{ $k }}-{{ index $w 0 }}.webp" srcset="/scenes/hero-wide-{{ $k }}-{{ index $w 0 }}.webp {{ index $w 0 }}w, /scenes/hero-wide-{{ $k }}-{{ index $w 1 }}.webp {{ index $w 1 }}w" sizes="min(78vw, 1056px)" width="{{ index $w 1 }}" height="{{ div (mul (index $w 1) 5) 12 }}" alt="" decoding="async"{{ if eq $k "things" }} data-parallax="0.02" data-depth="0.25"{{ end }}>
+</picture>
+{{- end }}

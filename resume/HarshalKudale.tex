@@ -1,0 +1,79 @@
+% Harshal Kudale's résumé. Builds with pdfLaTeX, XeLaTeX or Tectonic, here or on Overleaf:
+%   tectonic resume/HarshalKudale.tex && mv resume/HarshalKudale.pdf static/
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\input{glyphtounicode}\pdfgentounicode=1\fi
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=14mm,top=11mm,bottom=9mm]{geometry}
+\usepackage{fontawesome5,titlesec,enumitem,tabularx,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{accsupp}
+\newcommand{\icon}[1]{\BeginAccSupp{method=hex,unicode,ActualText=0020}#1\EndAccSupp{}} % read as a space, not as a stray letter
+\definecolor{link}{HTML}{1D45DD}
+\hypersetup{colorlinks=true,urlcolor=link,pdftitle={Harshal Kudale - Résumé},pdfauthor={Harshal Kudale},
+  pdfsubject={Senior full-stack engineer},pdfkeywords={full-stack, Java, Spring Boot, React, Next.js, TypeScript, Rust}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1.6pt,parsep=0pt,topsep=2pt,partopsep=0pt,label=\textbullet}
+\newcommand{\job}[4]{\textbf{#1}\hfill\textbf{#2}\\\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\project}[4]{\vspace{3.2pt}\textbf{#1} \textcolor{black!65}{-- #2}\hfill\href{https://#3}{\small #3}\par{\small\textit{#4}}\par}
+\newcommand{\points}[1]{{\small\begin{itemize}#1\end{itemize}}}
+
+\begin{document}\raggedright
+\begin{center}
+  {\LARGE\bfseries Harshal Kudale}\\[4pt]
+  \icon{\faMobile*}~+91 8208675350\quad \icon{\faEnvelope}~\href{mailto:contact@harshalkudale.com}{contact@harshalkudale.com}\quad \icon{\faGlobe}~\href{https://harshalkudale.com}{harshalkudale.com}\\[2pt]
+  \icon{\faLinkedin}~\href{https://www.linkedin.com/in/harshalkudale}{linkedin.com/in/harshalkudale}\quad \icon{\faGithub}~\href{https://github.com/HarshalKudale}{github.com/HarshalKudale}
+\end{center}
+\vspace{-9pt}
+
+\section{Profile}
+Senior full-stack engineer with 4+ years of experience building products end to end: the interface people use, the services behind it
+and everything in between. Builds real-time financial systems at work, with a strong focus on reliability, clean architecture and
+maintainability. Outside work, designs, builds and releases open-source tools for developers.
+
+\section{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{1.4em}}X@{}}
+Languages & Java (8/17), JavaScript, TypeScript, SQL, Rust, Python\\
+Backend & Spring Boot, Microservices, REST APIs, JPA/Hibernate, Event-Driven Architecture\\
+Frontend \& Desktop & React, Next.js, Tailwind CSS, HTML, CSS, Tauri\\
+Data \& Messaging & RabbitMQ, MySQL, PostgreSQL, MongoDB\\
+DevOps \& Cloud & Docker, Jenkins, Maven, Git, Linux/Unix, Cloudflare Workers\\
+AI Tooling & MCP servers, skills for coding agents\\
+\end{tabularx}
+
+\section{Professional Experience}
+\job{Senior Software Developer - Full Stack}{Pune, IN}{\href{https://mediaocean.com/}{Mediaocean Asia Pvt. Ltd.}}{July 2022 - present}
+\points{
+\item Designed and developed scalable Java 17 microservices using Spring Boot, applying object-oriented design, SOLID principles, and enterprise engineering standards.
+\item Built asynchronous, event-driven workflows using RabbitMQ for real-time financial systems, supporting the processing and reconciliation of 150,000+ transactions with a focus on reliability and consistency.
+\item Architected a Next.js micro-frontend integration using Module Federation, so React and legacy client modules work together.
+\item Designed and implemented data persistence strategies using MySQL and MongoDB based on application requirements, performance considerations, and scalability needs.
+\item Developed and maintained CI/CD pipelines using Jenkins, Maven, and Docker, automating build, testing, and deployment.
+\item Led technical designs, proofs-of-concept, and root-cause analysis for customer-facing financial applications.
+\item Performed peer code reviews for quality, security, and audit compliance, in an Agile, cross-functional team.
+}
+
+\section{Open-Source Projects}\vspace{-3.2pt}
+\project{Bifurc}{API and localhost workspace}{bifurc.github.io}{Rust, GPUI, HTTPS proxy, MCP, browser extension}
+\points{
+\item Built a native desktop app, CLI and MCP server for Windows, macOS and Linux that names local services (*.localhost), captures HTTPS traf\kern0pt fic, and mocks or rewrites responses.
+\item Sends REST, GraphQL, SOAP, gRPC and WebSocket requests, and keeps every workspace as files in Git. Released on the Microsoft Store and winget, with companion extensions for Chrome and Firefox.
+}
+\project{Storelit}{store images, mockups and product films from app screenshots}{storelit.github.io}{TypeScript, React, Three.js, WebGPU, MCP}
+\points{\item Built an agent skill, editor and 3D renderer that turn app screenshots into store images, ray-traced mockups and 4K films.}
+\project{PostSink}{self-hosted inbox for contact forms and webhooks}{postsink.com}{TypeScript, Cloudflare Workers, D1, Hono, React, PWA}
+\points{\item Built a mail-style dashboard that verifies GitHub and Stripe webhooks and relays to email, Discord, Slack and Telegram.}
+\project{NerveDeck}{hotkey overlay launcher and control deck}{nervedeck.github.io}{Rust, Tauri, React, WebSocket, Flutter}
+\points{\item Built a cross-platform desktop app that runs Stream Deck plugins, works with its hardware, and turns a phone into a deck.}
+\project{graphwine}{call-graph map of a codebase for coding agents}{github.com/HarshalKudale/graphwine}{Python, tree-sitter, Java/Spring Boot and TypeScript/NestJS parsing}
+\points{\item Maps every call chain in a service, so coding agents use about half the tokens of grep in the project's own benchmarks.}
+\project{NoMoreEdge}{opens Windows links in the browser you chose}{github.com/HarshalKudale/NoMoreEdge}{C\#, Windows}
+\points{\item 20,000+ downloads and 200+ stars on GitHub.}
+
+\section{Education}
+\job{B.E. Computer Science}{Pune, IN}{\href{https://www.unipune.ac.in/}{Pune University (SPPU)}}{2018 - 2022}
+\points{\item CGPA: 9.33 / 10.0. Strong foundation in object-oriented programming, data structures, and software engineering principles.}
+\end{document}

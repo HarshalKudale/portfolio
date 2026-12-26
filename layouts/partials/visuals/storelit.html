@@ -1,0 +1,21 @@
+{{- /* Real Storelit exports for its sample app, Loam. Each scene is what the prompt below it makes. */ -}}
+{{- $p := . -}}
+<div class="vz vz-storelit">
+  <div class="vt-stage">
+    <div class="vt-scene vt-kit">
+      {{- range seq 5 }}{{ with $p.Resources.GetMatch (printf "kit-%d.webp" .) }}
+      <img src="{{ .RelPermalink }}" width="360" height="640" alt="" loading="lazy" decoding="async">
+      {{- end }}{{ end }}
+    </div>
+    <div class="vt-scene vt-still">
+      {{- with $p.Resources.GetMatch "mockup.webp" }}<img src="{{ .RelPermalink }}" width="1120" height="630" alt="" loading="lazy" decoding="async">{{ end -}}
+    </div>
+    <div class="vt-scene vt-film">
+      {{- with $p.Resources.GetMatch "film.webp" }}<img src="{{ .RelPermalink }}" width="1120" height="630" alt="" loading="lazy" decoding="async">{{ end -}}
+      <span class="vt-scrub"><i></i></span>
+    </div>
+  </div>
+  <p class="vt-prompt"><span class="p">/storelit</span>
+    <span class="vt-asks"><span>create Play Store mockups for our app</span><span>create a realistic mockup of our app</span><span>make a promo film for our app</span></span>
+  </p>
+</div>

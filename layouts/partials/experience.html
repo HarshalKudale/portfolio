@@ -10,6 +10,9 @@
         <div>
           <h3 class="career-role">{{ .role }}</h3>
           <p class="career-org">{{ .company }}, {{ .location }}</p>
+          {{- with .skills }}
+          <p class="career-tech"><span class="visually-hidden">Worked with: </span>{{ delimit . " · " }}</p>
+          {{- end }}
           <ul class="career-points">
             {{- range .highlights }}<li>{{ . }}</li>{{ end }}
           </ul>
