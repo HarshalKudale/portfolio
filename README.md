@@ -16,6 +16,7 @@ hugo --gc --minify   # production build into public/
 | Projects (one page each, home page showcase, structured data) | `content/projects/<name>/index.md` front matter |
 | Articles | `content/posts/<slug>/index.md` |
 | Experience, education, profile (and skills, not shown at the moment: `layouts/partials/skills.html`) | `data/*.yaml` |
+| Résumé: source, and the PDF the site links to | `resume/HarshalKudale.tex`, `static/HarshalKudale.pdf` (the command is at the top of the source) |
 | Project scenes: the wall, then the things before it (`back`, `mid`, `fore`), and a small `card` for lists | `content/projects/<name>/scene/*.webp`, put together by `layouts/partials/scene.html` |
 | First screen: the five cords beside the name | `static/scenes/hero-{wide,tall}-*.webp`, put together by `layouts/partials/wire.html` |
 | Handset in the contact section, loose cable on the 404 page | `static/scenes/{phone,lost}-*.webp`, `layouts/partials/prop.html` |

@@ -283,6 +283,7 @@ main:focus { outline: none; }
 .career-when { font-weight: 800; font-stretch: 112%; margin: 0; }
 .career-role { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; font-stretch: 110%; margin-bottom: .3rem; }
 .career-org { color: var(--ink-2); font-weight: 600; margin-bottom: 1rem; }
+.career-tech { font-weight: 700; margin-bottom: 1rem; max-width: 52rem; text-wrap: pretty; }
 .career-points { padding-left: 1.1rem; display: grid; gap: .45rem; color: var(--ink); max-width: 52rem; }
 .career-points li::marker { color: var(--signal-ink); }
 @media (max-width: 760px) { .career-item { grid-template-columns: 1fr; } }
