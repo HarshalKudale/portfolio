@@ -141,9 +141,7 @@
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', function () { vh = window.innerHeight; ask(); });
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var hero = $('.hero:not(.hero-404)');
       window.addEventListener('pointermove', function (e) {
-        if (hero) hero.classList.add('is-deep');
         mouse.toX = e.clientX / window.innerWidth * 2 - 1;
         mouse.toY = e.clientY / vh * 2 - 1;
         ask();
@@ -350,11 +348,209 @@
       .catch(function () { /* hide on failure */ });
   }
 
+  /* ---------- The live call graph behind the name ----------
+     Each featured project is a coloured hub, its functions are the small dots around it, and calls link them, a few
+     of them across projects. Requests start at a hub, run a short call chain and write a line to the log under the
+     name. Plain 2D canvas with a small 3D projection: it turns slowly and leans toward the mouse. Stops when off
+     screen or in a background tab; under reduced motion it is drawn once and holds still. */
+  var LOG = {
+    bifurc: ['GET api.localhost/users 200', 'captured https://app.localhost', 'mock POST /payments 201', 'rewrite staging → localhost'],
+    storelit: ['mockup pixel-9 1080×2400', 'store image 3 of 8 done', 'film frame 120/240', 'screenshot → iPhone mockup'],
+    postsink: ['POST /in/contact 202', 'relay → discord ok', 'webhook stripe.charge 202', 'relay → ntfy ok'],
+    nervedeck: ['key 3 → obs scene "Code"', 'phone deck connected', 'dial 1 → volume 42%', 'overlay opened'],
+    graphwine: ['trace POST /orders: 14 calls', 'who calls chargeCard? 3', 'entry GET /users mapped', 'impact of retry(): 9 fns']
+  };
+  function initSystem() {
+    var box = $('.hero-system'), canvas = $('.hero-graph'), log = $('.hero-log');
+    if (!box || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var hubsEl = $$('.hero-hubs li');
+    if (!hubsEl.length) return;
+    var ink = getComputedStyle(document.body).color;
+    var mono = getComputedStyle(document.body).getPropertyValue('--mono');
+    var inkRGB = (ink.match(/\d+/g) || [20, 20, 20]).slice(0, 3).join(',');
+
+    // seeded random, so the graph has the same shape on every visit
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    var nodes = [], edges = [], out = [];
+    function add(n) { n.i = nodes.length; nodes.push(n); out.push([]); return n; }
+    function link(a, b, cross) { edges.push([a.i, b.i, cross]); out[a.i].push(b.i); }
+    var hubs = hubsEl.map(function (li, k) {
+      var a = k / hubsEl.length * Math.PI * 2 + 0.4;
+      return add({
+        x: Math.cos(a) * 1.05, y: (k % 2 ? 0.32 : -0.28) + (rnd() - 0.5) * 0.2, z: Math.sin(a) * 1.05,
+        hub: true, name: li.getAttribute('data-name'), color: getComputedStyle(li).getPropertyValue('--cord').trim() || ink, pulse: 0
+      });
+    });
+    hubs.forEach(function (h) {
+      var prev = h, fns = [];
+      for (var j = 0; j < 9; j++) {
+        // functions sit on a small shell around their hub, a little flattened
+        var u = rnd() * Math.PI * 2, v = Math.acos(rnd() * 2 - 1), r = 0.22 + rnd() * 0.3;
+        var f = add({ x: h.x + Math.sin(v) * Math.cos(u) * r, y: h.y + Math.cos(v) * r * 0.75, z: h.z + Math.sin(v) * Math.sin(u) * r, owner: h });
+        // a call chain from the entry point, with a few branches
+        link(rnd() < 0.62 ? prev : (fns.length ? fns[Math.floor(rnd() * fns.length)] : h), f);
+        fns.push(f); prev = f;
+      }
+      h.fns = fns;
+    });
+    // a few calls between projects
+    hubs.forEach(function (h, k) {
+      link(h.fns[3 + Math.floor(rnd() * 5)], hubs[(k + 1) % hubs.length], true);
+      if (k % 2 === 0) link(h.fns[Math.floor(rnd() * 9)], hubs[(k + 2) % hubs.length].fns[Math.floor(rnd() * 9)], true);
+    });
+
+    var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, scale = 0;
+    function size() {
+      var r = box.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+      cx = W * (tall ? 0.56 : 0.6); cy = H * (tall ? 0.5 : 0.5);
+      scale = Math.min(W * (tall ? 0.36 : 0.33), H * 0.42);
+    }
+
+    var yaw = 0.3, pitch = -0.32, mx = 0, my = 0, tmx = 0, tmy = 0;
+    var P = nodes.map(function () { return { x: 0, y: 0, s: 1, z: 0, a: 1 }; });
+    function project() {
+      var Y = yaw + mx * 0.55, X = pitch + my * 0.3;
+      var cyw = Math.cos(Y), syw = Math.sin(Y), cp = Math.cos(X), sp = Math.sin(X);
+      nodes.forEach(function (n, i) {
+        var x = n.x * cyw - n.z * syw, z = n.x * syw + n.z * cyw;
+        var y = n.y * cp - z * sp; z = n.y * sp + z * cp;
+        var s = 3.4 / (3.4 + z);
+        var p = P[i];
+        p.x = cx + x * scale * s; p.y = cy + y * scale * s; p.s = s; p.z = z;
+        p.a = 0.28 + 0.72 * Math.max(0, Math.min(1, (1.5 - z) / 3));   // farther is fainter
+      });
+    }
+
+    var packets = [];
+    function spawn() {
+      var h = hubs[Math.floor(Math.random() * hubs.length)], path = [h.i], at = h.i;
+      for (var k = 0; k < 4 && out[at].length; k++) { at = out[at][Math.floor(Math.random() * out[at].length)]; path.push(at); }
+      if (path.length > 1) packets.push({ hub: h, path: path, leg: 0, t: 0, speed: 1.4 + Math.random() * 0.8 });
+    }
+    function clock() {
+      var d = new Date();
+      return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (v) { return (v < 10 ? '0' : '') + v; }).join(':');
+    }
+    var used = {};
+    function write(h) {
+      if (!log) return;
+      var lines = LOG[h.name] || ['request ok'];
+      used[h.name] = ((used[h.name] || 0) + 1) % lines.length;
+      var li = document.createElement('li');
+      li.className = hubsEl[hubs.indexOf(h)].className;
+      var t = document.createElement('time'); t.textContent = clock();
+      var b = document.createElement('b'); b.textContent = h.name;
+      li.appendChild(t); li.appendChild(b); li.appendChild(document.createTextNode(' ' + lines[used[h.name]]));
+      log.appendChild(li);
+      while (log.children.length > 4) log.removeChild(log.firstChild);
+    }
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      project();
+      ctx.lineWidth = 1;
+      edges.forEach(function (e) {
+        var a = P[e[0]], b = P[e[1]];
+        var cross = e[2];
+        ctx.strokeStyle = 'rgba(' + inkRGB + ',' + ((a.a + b.a) / 2 * (cross ? 0.16 : 0.24)).toFixed(3) + ')';
+        ctx.setLineDash(cross ? [3, 5] : []);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      // far to near, so near dots cover far ones
+      var order = nodes.map(function (n, i) { return i; }).sort(function (i, j) { return P[j].z - P[i].z; });
+      order.forEach(function (i) {
+        var n = nodes[i], p = P[i];
+        ctx.globalAlpha = p.a;
+        if (n.hub) {
+          if (n.pulse > 0) {
+            ctx.strokeStyle = n.color; ctx.lineWidth = 1.5; ctx.globalAlpha = p.a * n.pulse;
+            ctx.beginPath(); ctx.arc(p.x, p.y, (7 + (1 - n.pulse) * 16) * p.s, 0, Math.PI * 2); ctx.stroke();
+            ctx.globalAlpha = p.a;
+          }
+          ctx.fillStyle = n.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 6.5 * p.s, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
+          ctx.font = '600 ' + Math.round(12.5 * p.s) + 'px ' + mono;
+          ctx.fillText(n.name, p.x + 11 * p.s, p.y + 4 * p.s);
+        } else {
+          ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * p.s, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+      packets.forEach(function (k) {
+        var a = P[k.path[k.leg]], b = P[k.path[k.leg + 1]];
+        var t = k.t, t0 = Math.max(0, t - 0.35);
+        ctx.strokeStyle = k.hub.color; ctx.lineWidth = 2.2 * b.s; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0); ctx.lineTo(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); ctx.stroke();
+        ctx.fillStyle = k.hub.color;
+        ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 3.2 * b.s, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    function step(dt) {
+      yaw += dt * 0.07;
+      mx += (tmx - mx) * Math.min(1, dt * 3); my += (tmy - my) * Math.min(1, dt * 3);
+      hubs.forEach(function (h) { h.pulse = Math.max(0, h.pulse - dt * 1.4); });
+      packets = packets.filter(function (k) {
+        k.t += dt * k.speed;
+        if (k.t < 1) return true;
+        k.t = 0; k.leg++;
+        if (k.leg === 1) { k.hub.pulse = 1; write(k.hub); }
+        return k.leg < k.path.length - 1;
+      });
+      spawnIn -= dt;
+      if (spawnIn <= 0 && packets.length < 6) { spawn(); spawnIn = 0.9 + Math.random() * 1.1; }
+    }
+
+    size();
+    window.addEventListener('resize', function () { size(); if (!running) draw(); });
+    if (reduceMotion.matches) {
+      draw();
+      hubs.slice(0, 3).forEach(write);
+      box.classList.add('is-on');
+      return;
+    }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', function (e) {
+        tmx = e.clientX / window.innerWidth * 2 - 1;
+        tmy = e.clientY / window.innerHeight * 2 - 1;
+      }, { passive: true });
+    }
+    var running = false, visible = true, last = 0, spawnIn = 0.4;
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      step(dt); draw();
+      requestAnimationFrame(frame);
+    }
+    function sync() {
+      var go = visible && !document.hidden;
+      if (go && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+      if (!go) running = false;
+    }
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }).observe(box);
+    document.addEventListener('visibilitychange', sync);
+    draw();
+    requestAnimationFrame(function () { box.classList.add('is-on'); });
+    sync();
+  }
+
   function init() {
     initHeader();
     initNavSpy();
     initReveal();
     initParallax();
+    initSystem();
     initWordReveal();
     initGitHubStats();
     initCopy();
