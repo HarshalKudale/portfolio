@@ -158,8 +158,8 @@ main:focus { outline: none; }
 .about-more { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 46rem; }
 .about-links { display: flex; flex-wrap: wrap; gap: .8rem 2rem; margin-top: 2rem; font-size: 1.05rem; }
 /* what I make, as one quiet line */
-.makes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(3rem, 8vh, 5rem); padding-left: calc(12rem + 3rem); }
-.makes li { padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.makes { display: flex; flex-wrap: wrap; gap: .3rem 0; margin-top: clamp(3rem, 8vh, 5rem); padding-left: calc(12rem + 3rem); font-weight: 600; color: var(--ink-2); }
+.makes li:not(:last-child)::after { content: "·"; margin-inline: .7rem; color: var(--line); color: color-mix(in srgb, var(--ink) 30%, transparent); }
 @media (max-width: 900px) { .makes { padding-left: 0; } }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
 
@@ -176,7 +176,7 @@ main:focus { outline: none; }
 .feature-kicker:has(.feature-num)::before { display: none; }
 /* As big as the column allows: --chars is the length of the longest word, .78em the widest average letter. */
 .feature-copy { container-type: inline-size; }
-.feature-title { font-size: clamp(2.4rem, 100cqi / (var(--chars, 9) * .74), 6.2rem); font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; line-height: .9; margin-bottom: 1.1rem; }
+.feature-title { font-size: clamp(2.4rem, 100cqi / (var(--chars, 9) * .84), 6.2rem); font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; line-height: .9; margin-bottom: 1.1rem; }
 .feature-title a { text-decoration: none; transition: color .25s; }
 .feature-title a:hover { color: var(--acc); }
 .feature-tagline { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.38; font-weight: 500; max-width: 30rem; margin-bottom: 2rem; text-wrap: pretty; }
@@ -238,7 +238,7 @@ main:focus { outline: none; }
 .row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: center; gap: .5rem 2rem;
   padding: 1.6rem 0; border-bottom: 2px solid rgba(255,255,255,.14); transition: padding .35s var(--ease); }
 .row-swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--cord); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cord) 22%, transparent); }
-.row-title { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 900; font-stretch: 118%; letter-spacing: -.03em; }
+.row-title { font-size: clamp(1.45rem, 2.6vw, 2.1rem); font-weight: 900; font-stretch: 118%; letter-spacing: -.03em; }
 .row-title a { text-decoration: none; }
 .row-text { margin: 0; color: var(--on-dark-2); }
 .row-meta { grid-column: 2 / 4; margin: 0; font-size: .9rem; color: var(--on-dark-2); display: none; }
@@ -313,7 +313,7 @@ main:focus { outline: none; }
 .copy-btn { min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 2px solid currentColor; background: none; color: var(--ink); font-weight: 700; cursor: pointer; }
 .copy-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .contact-place { color: var(--ink-2); font-weight: 600; }
-.contact-form { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 3vw, 2rem); background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(20, 20, 20, .16), 10px 14px 22px -4px rgba(20, 20, 20, .14), 34px 48px 70px -20px rgba(20, 20, 20, .28); }
+.contact-form { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 3vw, 2rem); background: #fff; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20, 20, 20, .06), 0 24px 48px -28px rgba(20, 20, 20, .28); }
 .form-note { margin: 0; font-size: .9rem; color: var(--ink-2); }
 .field { display: grid; gap: .35rem; }
 .field label { font-weight: 700; font-size: .95rem; }
