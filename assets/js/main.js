@@ -380,7 +380,7 @@
     var hubs = hubsEl.map(function (li, k) {
       var a = k / hubsEl.length * Math.PI * 2 + 0.4;
       return add({
-        x: Math.cos(a) * 0.92, y: (k % 2 ? 0.26 : -0.24) + (rnd() - 0.5) * 0.16, z: Math.sin(a) * 0.92,
+        x: Math.cos(a) * 0.9, y: [-0.5, 0.42, -0.08, 0.58, -0.36, 0.2, -0.6][k % 7], z: Math.sin(a) * 0.9,
         hub: true, name: li.getAttribute('data-name'), color: getComputedStyle(li).getPropertyValue('--cord').trim() || ink, pulse: 0
       });
     });
@@ -409,11 +409,11 @@
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-      cx = W * (tall ? 0.58 : 0.52); cy = H * 0.5;
-      scale = Math.min(W * (tall ? 0.3 : 0.25), H * 0.32);
+      cx = W * (tall ? 0.56 : 0.66); cy = H * (tall ? 0.5 : 0.52);
+      scale = Math.min(W * (tall ? 0.3 : 0.24), H * 0.34);
     }
 
-    var yaw = 0.3, pitch = -0.32, mx = 0, my = 0, tmx = 0, tmy = 0;
+    var yaw = 0.3, pitch = -0.42, mx = 0, my = 0, tmx = 0, tmy = 0;
     var P = nodes.map(function () { return { x: 0, y: 0, s: 1, z: 0, a: 1 }; });
     function project() {
       var Y = yaw + mx * 0.55, X = pitch + my * 0.3;
@@ -481,7 +481,10 @@
           ctx.beginPath(); ctx.arc(p.x, p.y, 6.5 * p.s, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
           ctx.font = '600 ' + Math.round(12.5 * p.s) + 'px ' + mono;
-          ctx.fillText(n.name, p.x + 11 * p.s, p.y + 4 * p.s);
+          // labels point away from the middle, so they stay inside the picture
+          var right = p.x < cx;
+          ctx.textAlign = right ? 'left' : 'right';
+          ctx.fillText(n.name, p.x + (right ? 11 : -11) * p.s, p.y + 4 * p.s);
         } else {
           ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
           ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.s, 0, Math.PI * 2); ctx.fill();
