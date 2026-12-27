@@ -561,20 +561,21 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
 .vn-keys i:nth-child(3n+1) { animation-delay: .4s; } .vn-keys i:nth-child(4n) { animation-delay: 1.6s; } .vn-keys i:nth-child(5) { animation-delay: 2.4s; } .vn-keys i:nth-child(7) { animation-delay: 1s; }
 
 /* Flagwire: a flag is turned on, and the patch reaches every SDK */
-.vz-flagwire { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4%; padding: 6%; }
-.vf-flag { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border-strong); }
+.vz-flagwire { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4%; padding: 6%; container-type: size; }
+.vz-flagwire > * { font-size: clamp(9px, 2.7cqi, 15px); }
+.vf-flag { display: grid; gap: .6em; padding: .9em 1.1em; border-radius: 10px; background: var(--bg); border: 1px solid var(--border-strong); }
 .vf-key { font-weight: 700; }
 .vf-env { color: var(--muted); font-size: .85em; }
-.vf-toggle { position: relative; width: 34px; height: 18px; border-radius: 99px; background: var(--surface-3); animation: flag-track 4s steps(1) infinite; }
-.vf-toggle i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); animation: flag-knob 4s var(--ease) infinite; }
+.vf-toggle { position: relative; width: 2.6em; height: 1.4em; border-radius: 99px; background: var(--surface-3); animation: flag-track 4s steps(1) infinite; }
+.vf-toggle i { position: absolute; top: .15em; left: .15em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--text); animation: flag-knob 4s var(--ease) infinite; }
 .vf-wire { position: relative; height: 2px; background: var(--border-strong); }
 .vf-patch { position: absolute; top: 50%; left: 0; padding: 2px 6px; border-radius: 5px; background: var(--pc); color: #1c0d33; font-size: .8em; font-weight: 700; transform: translate(-10%, -50%); opacity: 0; animation: flag-patch 4s linear infinite; }
-.vf-sdks { list-style: none; display: grid; gap: 6px; }
-.vf-sdks li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 9px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap; animation: flag-hit 4s steps(1) infinite; }
+.vf-sdks { list-style: none; display: grid; gap: .6em; }
+.vf-sdks li { display: flex; justify-content: space-between; gap: 1.2em; padding: .5em .8em; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap; animation: flag-hit 4s steps(1) infinite; }
 .vf-sdks b { display: grid; font-weight: 700; }
 .vf-sdks s, .vf-sdks em { grid-area: 1 / 1; text-decoration: none; font-style: normal; text-align: right; }
 .vf-sdks s { color: var(--muted); animation: flag-off 4s steps(1) infinite; }
-.vf-sdks em { color: var(--pc); animation: flag-on 4s steps(1) infinite; }
+.vf-sdks em { color: var(--pc); opacity: 0; animation: flag-on 4s steps(1) infinite; }
 .vf-sdks li:nth-child(2), .vf-sdks li:nth-child(2) * { animation-delay: .1s; }
 .vf-sdks li:nth-child(3), .vf-sdks li:nth-child(3) * { animation-delay: .2s; }
 .vf-sdks li:nth-child(4), .vf-sdks li:nth-child(4) * { animation-delay: .3s; }
@@ -619,7 +620,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
 @keyframes strip { 0% { transform: translateX(5cqi); } 38%, 100% { transform: translateX(-5cqi); } }
 @keyframes scrub { 0% { transform: scaleX(0); } 38%, 100% { transform: scaleX(1); } }
 @keyframes ask { 0% { opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: steps(24); } 9%, 34% { opacity: 1; clip-path: inset(0); } 35%, 100% { opacity: 0; clip-path: inset(0); } }
-@keyframes flag-knob { 0%, 15% { transform: none; } 22%, 88% { transform: translateX(16px); } 95%, 100% { transform: none; } }
+@keyframes flag-knob { 0%, 15% { transform: none; } 22%, 88% { transform: translateX(1.2em); } 95%, 100% { transform: none; } }
 @keyframes flag-track { 0% { background: var(--surface-3); } 18% { background: var(--pc); } 92% { background: var(--surface-3); } }
 @keyframes flag-patch { 0%, 22% { left: 0; opacity: 0; } 26% { opacity: 1; } 44% { opacity: 1; } 48%, 100% { left: calc(100% - 3.4em); opacity: 0; } }
 @keyframes flag-off { 0% { opacity: 1; } 48% { opacity: 0; } 92% { opacity: 1; } }
@@ -642,7 +643,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
   .js .reveal { opacity: 1; transform: none; }
   .js .reveal-words .w { opacity: 1; }
   .js .bench-bar { transform: none; }
-  .vf-toggle { background: var(--pc); } .vf-toggle i { transform: translateX(16px); } .vf-sdks s { opacity: 0; }
+  .vf-toggle { background: var(--pc); } .vf-toggle i { transform: translateX(1.2em); } .vf-sdks s { opacity: 0; } .vf-sdks em { opacity: 1; }
   .vb-rows li, .vp-inbox li, .vg-nodes .n, .vt-kit, .vt-asks span:first-child { opacity: 1; }
   .vg-edges path { stroke-dashoffset: 0; }
   .vs-block::before { opacity: 1; }
