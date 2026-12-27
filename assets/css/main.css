@@ -128,8 +128,8 @@ main:focus { outline: none; }
 .wire { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 /* the pictures of the shadows fade into the wall, so that their edges never show */
 .wire-shade, .prop img:first-child { mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-/* the wall in the cords' shadow picture is a touch lighter than the page: multiplied onto the page, only its shadows show */
-.wire-shade { mix-blend-mode: multiply; }
+/* the wall in the cords' pictures is a touch lighter than the page: multiplied onto the page, only the cords and their shadows show */
+.wire { mix-blend-mode: multiply; }
 @media (min-width: 2560px) { .hero-stage { font-size: max(11rem, calc(4.7vw + 56px)); } }   /* the cords still reach the edge */
 .hero-foot { margin-top: auto; padding-block: 2rem clamp(1.1rem, 4vh, 2.5rem); }
 .hero-line { max-width: 38rem; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; font-weight: 500; margin: 0 0 .6rem; text-wrap: balance; }
