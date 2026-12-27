@@ -126,7 +126,7 @@ main:focus { outline: none; }
 .hero-type { position: relative; isolation: isolate; width: max-content; }
 .hero-type > h1 { will-change: transform; }
 /* the live call graph behind the name: a canvas over the right of the first screen */
-.hero-system { position: absolute; z-index: -2; top: var(--header-h); right: max(0px, calc((100vw - var(--wrap)) / 2)); width: min(58vw, 760px); height: min(74svh, 720px); pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-system { position: absolute; z-index: -2; top: var(--header-h); right: max(0px, calc((100vw - var(--wrap)) / 2 - 60px)); width: min(62vw, 820px); height: min(74svh, 720px); pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-system.is-on { opacity: 1; }
 .hero-graph { width: 100%; height: 100%; }
 .hero-foot-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
