@@ -370,7 +370,7 @@
     var ctx = canvas.getContext('2d');
     var hubsEl = $$('.hero-hubs li');
     if (!hubsEl.length) return;
-    var ink = getComputedStyle(document.body).color;
+    var ink = getComputedStyle(box).color;   // the hero's own text colour, so the graph follows a dark or light first screen
     var mono = getComputedStyle(document.body).getPropertyValue('--mono');
     var inkRGB = (ink.match(/\d+/g) || [20, 20, 20]).slice(0, 3).join(',');
 
