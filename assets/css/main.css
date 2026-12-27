@@ -122,11 +122,15 @@ main:focus { outline: none; }
 .hero-hi { display: block; margin: 0 0 .9rem .15rem; font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1; font-weight: 600; letter-spacing: 0; font-stretch: 110%; }
 .hero-first, .hero-last { display: block; font-stretch: 125%; }
 .hero-last { padding-left: .7em; }
-.wires { position: absolute; left: calc(var(--gutter) + 5.1em); top: calc(var(--hi) - .4em); width: 6em; aspect-ratio: 12 / 5; pointer-events: none; }
-.wire { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* the name, and outlines of it in the project colours behind it that fan out with the mouse */
+.hero-type { position: relative; isolation: isolate; width: max-content; }
+.hero-type > h1 { will-change: transform; }
+.hero-ghosts { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
+.hero.is-deep .hero-ghosts { opacity: 1; }
+.hero-ghost { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.5px var(--cord); will-change: transform; }
+.hero-ghost .hero-hi { visibility: hidden; }
 /* the pictures of the shadows fade into the wall, so that their edges never show */
-.wire-shade, .prop img:first-child { mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-@media (min-width: 2560px) { .hero-stage { font-size: max(11rem, calc(4.7vw + 56px)); } }   /* the cords still reach the edge */
+.prop img:first-child { mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 .hero-foot { margin-top: auto; padding-block: 2rem clamp(1.1rem, 4vh, 2.5rem); }
 .hero-line { max-width: 38rem; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; font-weight: 500; margin: 0 0 .6rem; text-wrap: balance; }
 .hero-place { margin: 0; display: flex; gap: .4rem; align-items: center; font-weight: 600; }
@@ -138,8 +142,6 @@ main:focus { outline: none; }
 .hero-apps a:hover span { color: var(--ink); text-decoration: underline; }
 @media (max-aspect-ratio: 1/1) {
   .hero-stage { font-size: 15.6vw; }
-  .hero-foot { padding-top: 40vw; }                     /* the room of the cords */
-  .wires { left: calc(var(--gutter) + 2.6em); top: calc(var(--hi) + 1.7em); width: 4.4em; aspect-ratio: 11 / 6; }
 }
 @media (max-width: 700px) {
   .hero-apps { display: block; }
@@ -592,6 +594,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   [data-parallax], [data-drift] { transform: none !important; }
+  .hero-ghosts { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .js .reveal-words .w { opacity: 1; }
   .js .bench-bar { transform: none; }
@@ -602,7 +605,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
 }
 
 @media print {
-  .site-header, .wires, .chapter-visual, .scene, .visual-demo, .band, .contact-form, .prop, .toast, .giscus { display: none !important; }
+  .site-header, .hero-ghosts, .chapter-visual, .scene, .visual-demo, .band, .contact-form, .prop, .toast, .giscus { display: none !important; }
   .hero-foot { padding-top: 2rem !important; }
   .hero, .chapter, .about, .more, .ink-section, .contact, .page-head { background: #fff !important; color: #000 !important; min-height: 0 !important; }
   .js .reveal, .js .reveal-words .w { opacity: 1; transform: none; }

@@ -141,7 +141,9 @@
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', function () { vh = window.innerHeight; ask(); });
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var hero = $('.hero:not(.hero-404)');
       window.addEventListener('pointermove', function (e) {
+        if (hero) hero.classList.add('is-deep');
         mouse.toX = e.clientX / window.innerWidth * 2 - 1;
         mouse.toY = e.clientY / vh * 2 - 1;
         ask();

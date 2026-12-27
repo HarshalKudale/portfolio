@@ -6,12 +6,21 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-stage">
-    <div class="wires" aria-hidden="true">{{ partial "wire.html" . }}</div>
-    <h1 id="hero-title" class="hero-name">
-      <span class="hero-hi">Hi, I'm</span>
-      <span class="hero-first">Harshal</span>
-      <span class="hero-last">Kudale</span>
-    </h1>
+    <div class="hero-type">
+      <h1 id="hero-title" class="hero-name" data-parallax="0" data-depth="0.12">
+        <span class="hero-hi">Hi, I'm</span>
+        <span class="hero-first">Harshal</span>
+        <span class="hero-last">Kudale</span>
+      </h1>
+      {{- /* Outlines of the name, one in each featured project's colour. They sit exactly under the name and fan out
+             a little behind it as the mouse moves (main.js), so the name gets depth. Hidden on touch screens and
+             with reduced motion. Decorative. */}}
+      <div class="hero-ghosts" aria-hidden="true">
+        {{- range $i, $p := $featured }}
+        <div class="hero-name hero-ghost accent-{{ $p.Params.accent }}" data-parallax="0" data-depth="{{ mul -0.16 (add $i 1) }}"><span class="hero-hi">Hi, I'm</span><span class="hero-first">Harshal</span><span class="hero-last">Kudale</span></div>
+        {{- end }}
+      </div>
+    </div>
   </div>
   <div class="wrap hero-foot">
     <p class="hero-line">I'm a full-stack engineer. I build products end to end, and open-source tools for developers on the side.</p>
