@@ -1,6 +1,6 @@
 ---
 title: "Flagwire"
-weight: 8
+weight: 9
 visual: "flagwire"
 accent: "violet"
 tagline: "Feature flags on your own Cloudflare account, served to LaunchDarkly's own SDKs."
