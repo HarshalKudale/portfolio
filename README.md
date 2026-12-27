@@ -30,7 +30,7 @@ hugo --gc --minify   # production build into public/
 
 Create `content/projects/<name>/index.md` with `title`, `weight` (order), `tagline`, `description`, `format`, `tech`, `links`
 and optionally `website` (its own address: the main button, and shown under its name on the first screen), `featured: true` (big showcase on the home page), `proof`, `features`, `benchmark`, `github: { owner, repo }`
-(live stars and release downloads, shown only when GitHub answers), `accent` (the chapter colour: `teal`, `cobalt`, `violet`, `amber`, `pink`, `orange`, `sky`)
+(live stars and release downloads, shown only when GitHub answers), `accent` (the chapter colour: `teal`, `cobalt`, `violet`, `amber`, `pink`, `orange`, `sky`, `green`)
 `scene` (`left` or `right`: the side its 3D scene stands on; the pictures go in `scene/` beside `index.md`)
 and `visual` (a partial in `layouts/partials/visuals/`; it gets the page, so pictures can sit beside `index.md` as Storelit's do).
 
