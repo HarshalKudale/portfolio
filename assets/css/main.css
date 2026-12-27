@@ -642,10 +642,10 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1
   .js .reveal { opacity: 1; transform: none; }
   .js .reveal-words .w { opacity: 1; }
   .js .bench-bar { transform: none; }
+  .vf-toggle { background: var(--pc); } .vf-toggle i { transform: translateX(16px); } .vf-sdks s { opacity: 0; }
   .vb-rows li, .vp-inbox li, .vg-nodes .n, .vt-kit, .vt-asks span:first-child { opacity: 1; }
   .vg-edges path { stroke-dashoffset: 0; }
   .vs-block::before { opacity: 1; }
-  .vf-toggle { background: var(--pc); } .vf-toggle i { transform: translateX(16px); } .vf-sdks s { opacity: 0; }
   .caret { opacity: 1; }
 }
 
