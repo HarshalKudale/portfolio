@@ -355,10 +355,10 @@
      screen or in a background tab; under reduced motion it is drawn once and holds still. */
   var LOG = {
     bifurc: ['GET api.localhost/users 200', 'captured https://app.localhost', 'mock POST /payments 201', 'rewrite staging → localhost'],
-    storelit: ['mockup pixel-9 1080×2400', 'store image 3 of 8 done', 'film frame 120/240', 'screenshot → iPhone mockup'],
+    storelit: ['mockup pixel-9 1080×2400', 'store image 3 of 8', 'film frame 120/240', 'screenshot → mockup'],
     postsink: ['POST /in/contact 202', 'relay → discord ok', 'webhook stripe.charge 202', 'relay → ntfy ok'],
     nervedeck: ['key 3 → obs scene "Code"', 'phone deck connected', 'dial 1 → volume 42%', 'overlay opened'],
-    graphwine: ['trace POST /orders: 14 calls', 'who calls chargeCard? 3', 'entry GET /users mapped', 'impact of retry(): 9 fns']
+    graphwine: ['trace POST /orders 14 calls', 'who calls chargeCard? 3', 'entry GET /users mapped', 'impact of retry() 9 fns']
   };
   function initSystem() {
     var box = $('.hero-system'), canvas = $('.hero-graph'), log = $('.hero-log');
@@ -380,15 +380,15 @@
     var hubs = hubsEl.map(function (li, k) {
       var a = k / hubsEl.length * Math.PI * 2 + 0.4;
       return add({
-        x: Math.cos(a) * 1.05, y: (k % 2 ? 0.32 : -0.28) + (rnd() - 0.5) * 0.2, z: Math.sin(a) * 1.05,
+        x: Math.cos(a) * 0.92, y: (k % 2 ? 0.26 : -0.24) + (rnd() - 0.5) * 0.16, z: Math.sin(a) * 0.92,
         hub: true, name: li.getAttribute('data-name'), color: getComputedStyle(li).getPropertyValue('--cord').trim() || ink, pulse: 0
       });
     });
     hubs.forEach(function (h) {
       var prev = h, fns = [];
-      for (var j = 0; j < 9; j++) {
+      for (var j = 0; j < 8; j++) {
         // functions sit on a small shell around their hub, a little flattened
-        var u = rnd() * Math.PI * 2, v = Math.acos(rnd() * 2 - 1), r = 0.22 + rnd() * 0.3;
+        var u = rnd() * Math.PI * 2, v = Math.acos(rnd() * 2 - 1), r = 0.17 + rnd() * 0.19;
         var f = add({ x: h.x + Math.sin(v) * Math.cos(u) * r, y: h.y + Math.cos(v) * r * 0.75, z: h.z + Math.sin(v) * Math.sin(u) * r, owner: h });
         // a call chain from the entry point, with a few branches
         link(rnd() < 0.62 ? prev : (fns.length ? fns[Math.floor(rnd() * fns.length)] : h), f);
@@ -399,7 +399,7 @@
     // a few calls between projects
     hubs.forEach(function (h, k) {
       link(h.fns[3 + Math.floor(rnd() * 5)], hubs[(k + 1) % hubs.length], true);
-      if (k % 2 === 0) link(h.fns[Math.floor(rnd() * 9)], hubs[(k + 2) % hubs.length].fns[Math.floor(rnd() * 9)], true);
+      if (k % 2 === 0) link(h.fns[Math.floor(rnd() * 8)], hubs[(k + 2) % hubs.length].fns[Math.floor(rnd() * 8)], true);
     });
 
     var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, scale = 0;
@@ -409,8 +409,8 @@
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-      cx = W * (tall ? 0.56 : 0.6); cy = H * (tall ? 0.5 : 0.5);
-      scale = Math.min(W * (tall ? 0.36 : 0.33), H * 0.42);
+      cx = W * (tall ? 0.58 : 0.52); cy = H * 0.5;
+      scale = Math.min(W * (tall ? 0.3 : 0.25), H * 0.32);
     }
 
     var yaw = 0.3, pitch = -0.32, mx = 0, my = 0, tmx = 0, tmy = 0;
@@ -421,7 +421,7 @@
       nodes.forEach(function (n, i) {
         var x = n.x * cyw - n.z * syw, z = n.x * syw + n.z * cyw;
         var y = n.y * cp - z * sp; z = n.y * sp + z * cp;
-        var s = 3.4 / (3.4 + z);
+        var s = 5 / (5 + z);
         var p = P[i];
         p.x = cx + x * scale * s; p.y = cy + y * scale * s; p.s = s; p.z = z;
         p.a = 0.28 + 0.72 * Math.max(0, Math.min(1, (1.5 - z) / 3));   // farther is fainter
@@ -458,13 +458,14 @@
       project();
       ctx.lineWidth = 1;
       edges.forEach(function (e) {
-        var a = P[e[0]], b = P[e[1]];
-        var cross = e[2];
-        ctx.strokeStyle = 'rgba(' + inkRGB + ',' + ((a.a + b.a) / 2 * (cross ? 0.16 : 0.24)).toFixed(3) + ')';
+        var a = P[e[0]], b = P[e[1]], cross = e[2], from = nodes[e[0]];
+        // calls inside a project take its colour; calls between projects are dashed ink
+        ctx.globalAlpha = (a.a + b.a) / 2 * (cross ? 0.3 : 0.5);
+        ctx.strokeStyle = cross ? 'rgb(' + inkRGB + ')' : (from.hub ? from : from.owner).color;
         ctx.setLineDash(cross ? [3, 5] : []);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       });
-      ctx.setLineDash([]);
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
       // far to near, so near dots cover far ones
       var order = nodes.map(function (n, i) { return i; }).sort(function (i, j) { return P[j].z - P[i].z; });
       order.forEach(function (i) {
@@ -483,7 +484,7 @@
           ctx.fillText(n.name, p.x + 11 * p.s, p.y + 4 * p.s);
         } else {
           ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * p.s, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.s, 0, Math.PI * 2); ctx.fill();
         }
       });
       ctx.globalAlpha = 1;

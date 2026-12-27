@@ -126,11 +126,11 @@ main:focus { outline: none; }
 .hero-type { position: relative; isolation: isolate; width: max-content; }
 .hero-type > h1 { will-change: transform; }
 /* the live call graph behind the name: a canvas over the right of the first screen */
-.hero-system { position: absolute; z-index: -2; top: calc(var(--header-h) - 1rem); right: 0; width: min(64vw, 980px); height: min(78svh, 760px); pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-system { position: absolute; z-index: -2; top: var(--header-h); right: max(0px, calc((100vw - var(--wrap)) / 2)); width: min(58vw, 760px); height: min(74svh, 720px); pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-system.is-on { opacity: 1; }
 .hero-graph { width: 100%; height: 100%; }
 .hero-foot-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
-.hero-log { flex: none; width: 23rem; margin: 0 0 .1rem; list-style: none; font: 500 .8rem/1.75 var(--mono); color: var(--ink-2); text-align: right; white-space: nowrap; overflow: hidden; }
+.hero-log { flex: none; width: 25rem; margin: 0 0 .1rem; list-style: none; font: 500 .8rem/1.75 var(--mono); color: var(--ink-2); text-align: right; white-space: nowrap; overflow: hidden; }
 .hero-log li { animation: log-in .5s var(--ease) both; }
 .hero-log li:nth-last-child(n+4) { opacity: .35; }
 .hero-log time { margin-right: .7em; opacity: .7; }
@@ -152,7 +152,7 @@ main:focus { outline: none; }
   .hero-stage { font-size: 15.6vw; }
   .hero:not(.hero-404) { min-height: 0; }               /* no picture beside the name any more, so no empty screen to fill */
   .hero-foot { margin-top: clamp(2.5rem, 8vh, 4rem); }
-  .hero-system { top: calc(var(--header-h) + 2rem); width: 100%; height: min(118vw, 74svh); }
+  .hero-system { top: calc(var(--header-h) + 1rem); right: 0; width: 100%; height: min(118vw, 74svh); }
   .hero-foot-top { display: block; }
   .hero-log { width: auto; margin-top: 1.2rem; text-align: left; font-size: .75rem; }
   .hero-log li:nth-last-child(n+3) { display: none; }
