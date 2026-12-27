@@ -116,7 +116,7 @@ main:focus { outline: none; }
 @media (max-width: 820px) { .nav-desktop { display: none; } .menu-toggle { display: inline-flex; } }
 
 /* ---------- Hero: the name, a few cords beside it, and the apps with their addresses ---------- */
-.hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; }
+.hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--paper); }
 .hero:not(.hero-404) { display: flex; flex-direction: column; padding-top: clamp(5.5rem, 16vh, 9rem); }
 /* One em in here is the size of the name. The cords are placed in it, so that they keep clear of the letters on every screen. */
 .hero-stage { --hi: calc(clamp(1.1rem, 2.2vw, 1.6rem) + .9rem); position: relative; z-index: -1; font-size: clamp(3.8rem, 13vw, 11rem); }
@@ -128,8 +128,8 @@ main:focus { outline: none; }
 .wire { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 /* the pictures of the shadows fade into the wall, so that their edges never show */
 .wire-shade, .prop img:first-child { mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-/* the wall in the cords' shadow picture is a touch lighter than the page: fade it out wide, so no edge of it shows */
-.wire-shade { mask: radial-gradient(ellipse 62% 58% at 62% 50%, #000 55%, transparent 100%); }
+/* the wall in the cords' shadow picture is a touch lighter than the page: multiplied onto the page, only its shadows show */
+.wire-shade { mix-blend-mode: multiply; }
 @media (min-width: 2560px) { .hero-stage { font-size: max(11rem, calc(4.7vw + 56px)); } }   /* the cords still reach the edge */
 .hero-foot { margin-top: auto; padding-block: 2rem clamp(1.1rem, 4vh, 2.5rem); }
 .hero-line { max-width: 38rem; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; font-weight: 500; margin: 0 0 .6rem; text-wrap: balance; }
