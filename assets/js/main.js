@@ -320,12 +320,16 @@
       }
       button.disabled = true;
       setStatus('Sending…', '');
-      fetch('https://inbox.harshalkudale.com/v1/send/5ce80281-2aab-416f-8912-bc68d9e527db', {
+      // messages land in my PostSink inbox
+      fetch('https://in.postsink.com/v1/in/b578bc1b-f423-40e0-8824-dbfc014a9944', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      }).then(function (res) { return res.json(); }).then(function (data) {
-        if (data && data.ok) {
+      }).then(function (res) {
+        // any 2xx counts as sent; read a JSON error message when there is one
+        return res.json().catch(function () { return {}; }).then(function (data) { data.ok = res.ok && data.ok !== false; return data; });
+      }).then(function (data) {
+        if (data.ok) {
           form.reset();
           setStatus('Thanks! Your message was sent.', 'success');
           toast('Message sent');
