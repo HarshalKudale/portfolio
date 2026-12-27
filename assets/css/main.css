@@ -151,8 +151,8 @@ main:focus { outline: none; }
 @media (max-aspect-ratio: 1/1) {
   .hero-stage { font-size: 15.6vw; }
   .hero:not(.hero-404) { min-height: 0; }               /* no picture beside the name any more, so no empty screen to fill */
-  .hero-foot { margin-top: clamp(2.5rem, 8vh, 4rem); }
-  .hero-system { top: calc(var(--header-h) + 1rem); right: 0; width: 100%; height: min(118vw, 74svh); }
+  .hero-foot { margin-top: 0; }
+  .hero-system { position: relative; top: auto; right: auto; width: 100%; height: min(86vw, 52svh); margin-top: -1.5rem; }  /* on phones it sits under the name, in the flow, so it never covers the text */
   .hero-foot-top { display: block; }
   .hero-log { width: auto; margin-top: 1.2rem; text-align: left; font-size: .75rem; }
   .hero-log li:nth-last-child(n+3) { display: none; }

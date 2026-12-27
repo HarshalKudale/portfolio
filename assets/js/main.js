@@ -409,8 +409,8 @@
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-      cx = W * (tall ? 0.56 : 0.63); cy = H * (tall ? 0.5 : 0.43);
-      scale = Math.min(W * (tall ? 0.3 : 0.28), H * 0.4);
+      cx = W * (tall ? 0.5 : 0.63); cy = H * (tall ? 0.5 : 0.43);
+      scale = Math.min(W * (tall ? 0.3 : 0.28), H * (tall ? 0.36 : 0.4));
     }
 
     var yaw = 0.3, pitch = -0.42, mx = 0, my = 0, tmx = 0, tmy = 0;
