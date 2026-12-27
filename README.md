@@ -18,7 +18,7 @@ hugo --gc --minify   # production build into public/
 | Experience, education, profile (and skills, not shown at the moment: `layouts/partials/skills.html`) | `data/*.yaml` |
 | Résumé: source, and the PDF the site links to | `resume/HarshalKudale.tex`, `static/HarshalKudale.pdf` (the command is at the top of the source) |
 | Project scenes: the wall, then the things before it (`back`, `mid`, `fore`), and a small `card` for lists | `content/projects/<name>/scene/*.webp`, put together by `layouts/partials/scene.html` |
-| First screen: the five cords beside the name | `static/scenes/hero-{wide,tall}-*.webp`, put together by `layouts/partials/wire.html` |
+| First screen: the name, with a live call graph of the featured projects behind it and a log of the requests under it | `layouts/index.html`, the "Hero" block in `assets/css/main.css` and `initSystem` in `assets/js/main.js` |
 | Handset in the contact section, loose cable on the 404 page | `static/scenes/{phone,lost}-*.webp`, `layouts/partials/prop.html` |
 | Scripts that draw those pictures in Blender | `studio/` (not part of the site) |
 | Animated project visuals (on each project's page) | `layouts/partials/visuals/<name>.html` + the "Project visuals" block in `assets/css/main.css` |
@@ -36,9 +36,12 @@ and `visual` (a partial in `layouts/partials/visuals/`; it gets the page, so pic
 
 ### The first screen
 
-The name is real text. Beside it lie five cords, one for each featured project in its colour, as pictures placed in `em` of the name.
-The list below them comes from the featured projects: each links to its `website`, or to GitHub when it has none. After a change to
-which projects are featured, or to their colours, draw the cords again: see `studio/README.md`.
+The name is real text. Behind it, a canvas draws a live call graph of the featured projects (`initSystem` in `main.js`):
+each coloured hub is a project, the small dots are its functions, and dashed lines are calls between projects. Requests run
+along the calls, and each one writes a line to the small log under the name (the lines are in `LOG` in `main.js`). The graph
+turns slowly and leans toward the mouse; on phones it sits under the name; with reduced motion it is drawn once and holds
+still. It follows the featured projects by themselves, so a new featured project gets its own hub.
+The list below the name comes from the featured projects: each links to its `website`, or to GitHub when it has none.
 
 ## Accessibility and motion
 

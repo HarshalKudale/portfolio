@@ -6,16 +6,33 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-stage">
-    <div class="wires" aria-hidden="true">{{ partial "wire.html" . }}</div>
-    <h1 id="hero-title" class="hero-name">
-      <span class="hero-hi">Hi, I'm</span>
-      <span class="hero-first">Harshal</span>
-      <span class="hero-last">Kudale</span>
-    </h1>
+    <div class="hero-type">
+      <h1 id="hero-title" class="hero-name" data-parallax="0" data-depth="0.08">
+        <span class="hero-hi">Hi, I'm</span>
+        <span class="hero-first">Harshal</span>
+        <span class="hero-last">Kudale</span>
+      </h1>
+    </div>
+  </div>
+  {{- /* A live call graph of the featured projects, drawn on a canvas behind the name by main.js (initSystem): each
+         coloured hub is a project, the small dots are its functions, and requests run along the calls. It turns slowly
+         and follows the mouse; under reduced motion it is drawn once and holds still. Decorative. */}}
+  <div class="hero-system" aria-hidden="true">
+    <canvas class="hero-graph"></canvas>
+    <ul class="hero-hubs" hidden>
+      {{- range $featured }}
+      <li class="accent-{{ .Params.accent }}" data-name="{{ .Title | lower }}"></li>
+      {{- end }}
+    </ul>
   </div>
   <div class="wrap hero-foot">
-    <p class="hero-line">I'm a full-stack engineer. I build products end to end, and open-source tools for developers on the side.</p>
-    <p class="hero-place">{{ partial "icon.html" (dict "name" "pin" "size" 16) }} {{ $profile.location }}</p>
+    <div class="hero-foot-top">
+      <div>
+        <p class="hero-line">I'm a full-stack engineer. I build products end to end, and open-source tools for developers on the side.</p>
+        <p class="hero-place">{{ partial "icon.html" (dict "name" "pin" "size" 16) }} {{ $profile.location }}</p>
+      </div>
+      <ol class="hero-log" aria-hidden="true"></ol>
+    </div>
     <ul class="hero-apps" role="list" aria-label="My apps">
       {{- range $featured }}
       {{- $url := .Params.website }}{{ with .Params.github }}{{ $url = $url | default (printf "https://github.com/%s/%s" .owner .repo) }}{{ end }}
