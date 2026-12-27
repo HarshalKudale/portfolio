@@ -1,6 +1,6 @@
 {{- $p := .page -}}{{- $h := .level | default 3 -}}
 <article class="row accent-{{ $p.Params.accent }}">
-  <span class="row-swatch" aria-hidden="true"></span>
+  {{ with $p.Resources.GetMatch "scene/card.webp" }}<img class="row-pic" src="{{ .RelPermalink }}" width="480" height="384" alt="" loading="lazy" decoding="async">{{ else }}<span class="row-swatch" aria-hidden="true"></span>{{ end }}
   <h{{ $h }} class="row-title"><a href="{{ $p.RelPermalink }}" class="stretched">{{ $p.Title }}</a></h{{ $h }}>
   <p class="row-text">{{ $p.Params.tagline }}</p>
   <p class="row-meta">{{ $p.Params.format }}</p>

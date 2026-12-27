@@ -1,8 +1,6 @@
 # Studio
 
-The scripts that draw the site's 3D pictures. Hugo does not use this folder; the drawn pictures are in `static/scenes/`.
-
-The site now uses only the cords on the first screen and the 404 cable. The project scenes and the contact handset are no longer on the site (their last pictures are in git history, before the redesign that removed them), but their scripts are kept here.
+The scripts that draw the site's 3D pictures. Hugo does not use this folder; the drawn pictures are in `static/scenes/` and `content/projects/<name>/scene/`.
 
 Needs Blender 5.3 with an NVIDIA card (OptiX), and Python with NumPy and Pillow. The scenes with a laptop or a phone (`bifurc`, `storelit`, `nervedeck`)
 also need Storelit's models: set `STORELIT_MODELS` to `packages/render/models` of [Storelit](https://github.com/storelit/storelit).

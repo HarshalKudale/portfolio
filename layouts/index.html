@@ -29,7 +29,7 @@
   <div class="wrap about-grid">
     <h2 id="about-title" class="label">About</h2>
     <div class="about-text">
-      <p class="statement reveal">I'm a senior full-stack engineer in Pune. I build the whole product: the <em>interface</em> people use, the <em>services</em> behind it and everything in between.</p>
+      <p class="statement reveal-words">I'm a senior full-stack engineer in Pune. I build the whole product: the <em>interface</em> people use, the <em>services</em> behind it and everything in between.</p>
       <p class="about-more reveal">Outside work I build tools for other developers. An API workspace that treats localhost as a first-class place. A studio that turns app screenshots into store pictures and films. A webhook inbox that doesn't need an email account. A control deck for my desktop. A map of a codebase that coding agents can read in a few hundred tokens. All of them are open source.</p>
       <ul class="about-links reveal" role="list">
         <li><a href="/HarshalKudale.pdf" class="u-link">Read my résumé <span class="visually-hidden">(PDF)</span></a></li>
@@ -38,12 +38,8 @@
       </ul>
     </div>
   </div>
-  <div class="wrap">
-    <ul class="makes reveal" role="list" aria-label="What I make">
-      {{- range slice "Web apps" "Desktop apps" "Browser extensions" "Microservices" "Command-line tools" "MCP servers" "Phone remotes" }}
-      <li>{{ . }}</li>
-      {{- end }}
-    </ul>
+  <div class="band" aria-hidden="true">
+    <p class="band-track" data-drift="-0.35">{{ range seq 3 }}Web apps · Desktop apps · Browser extensions · Microservices · Command-line tools · MCP servers · Phone remotes · {{ end }}</p>
   </div>
 </section>
 
@@ -56,13 +52,13 @@
   {{ with $more }}
   <section class="more" aria-labelledby="more-title">
     <div class="wrap">
-      <h3 id="more-title" class="label">Also made</h3>
-      <ul class="row-list row-list-dark" role="list">
+      <h3 id="more-title" class="label label-light">Also made</h3>
+      <ul class="row-list" role="list">
         {{ range . }}
         <li class="reveal">{{ partial "project-row.html" (dict "page" . "level" 4) }}</li>
         {{ end }}
       </ul>
-      <p class="more-all"><a href="/projects/" class="u-link">Every project, with the details</a></p>
+      <p class="more-all"><a href="/projects/" class="u-link u-link-light">Every project, with the details</a></p>
     </div>
   </section>
   {{ end }}

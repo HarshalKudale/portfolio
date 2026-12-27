@@ -103,61 +103,84 @@
     liveEls.forEach(function (el) { live.observe(el); });
   }
 
-  /* ---------- Depth, only where the mouse asks for it ----------
-     The cords by the name move a little with the scroll and the mouse ([data-parallax], [data-depth]).
-     Product screens ([data-tilt]) lean a few degrees toward the mouse while they're on screen.
-     Nothing moves on touch screens, and nothing at all under reduced motion. */
-  function initDepth() {
+  /* ---------- Depth: layers move against each other with the scroll and, a little, with the mouse ---------- */
+  function initParallax() {
     if (reduceMotion.matches) return;
-    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var layers = $$('[data-parallax]').map(function (el) {
-      return { el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0, depth: parseFloat(el.getAttribute('data-depth')) || 0 };
+      return {
+        el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0, depth: parseFloat(el.getAttribute('data-depth')) || 0,
+        host: el.closest('section, header') || el.parentNode, frame: el.classList.contains('visual-frame')
+      };
     });
-    var tilts = finePointer ? $$('[data-tilt]') : [];
-    if (!layers.length && !tilts.length) return;
-    var REACH = 14;   // how far the cords follow the mouse, in pixels
-    var LEAN = 4;     // how far a screen leans toward the mouse, in degrees
+    var drifts = $$('[data-drift]').map(function (el) { return { el: el, speed: parseFloat(el.getAttribute('data-drift')) || 0 }; });
+    if (!layers.length && !drifts.length) return;
+    var REACH = 18;  // how far the nearest layer follows the mouse, in pixels
     var vh = window.innerHeight, ticking = false;
-    // x, y: where the mouse is, from -1 to 1 across the window; px, py: the same in pixels. Both ease toward the pointer.
-    var mouse = { x: 0, y: 0, toX: 0, toY: 0, px: window.innerWidth / 2, py: vh / 2, toPx: window.innerWidth / 2, toPy: vh / 2 };
+    var mouse = { x: 0, y: 0, toX: 0, toY: 0 };
     function update() {
       ticking = false;
-      mouse.x += (mouse.toX - mouse.x) * 0.08;
-      mouse.y += (mouse.toY - mouse.y) * 0.08;
-      mouse.px += (mouse.toPx - mouse.px) * 0.08;
-      mouse.py += (mouse.toPy - mouse.py) * 0.08;
+      mouse.x += (mouse.toX - mouse.x) * 0.09;
+      mouse.y += (mouse.toY - mouse.y) * 0.09;
       layers.forEach(function (l) {
-        var y = -window.scrollY * l.speed - mouse.y * l.depth * REACH * 0.6;
+        var r = l.host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        // The hero moves with the page; other layers move around the middle of the screen.
+        var y = l.host.classList.contains('hero') ? -r.top * l.speed : (r.top + r.height / 2 - vh / 2) * l.speed;
         var x = -mouse.x * l.depth * REACH;
-        l.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        y -= mouse.y * l.depth * REACH * 0.6;
+        l.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (l.frame ? ' rotate(var(--tilt))' : '');
       });
-      tilts.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        // Lean toward where the mouse is, measured from the middle of the screen itself.
-        var dx = Math.max(-1, Math.min(1, (mouse.px - (r.left + r.width / 2)) / (window.innerWidth / 2)));
-        var dy = Math.max(-1, Math.min(1, (mouse.py - (r.top + r.height / 2)) / vh));
-        el.style.setProperty('--ry', (dx * LEAN).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', (-dy * LEAN * 0.7).toFixed(2) + 'deg');
+      drifts.forEach(function (d) {
+        var r = d.el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        d.el.style.transform = 'translate3d(' + ((r.top - vh / 2) * d.speed).toFixed(1) + 'px,0,0)';
       });
-      if (Math.abs(mouse.toX - mouse.x) + Math.abs(mouse.toY - mouse.y) > 0.004 ||
-          Math.abs(mouse.toPx - mouse.px) + Math.abs(mouse.toPy - mouse.py) > 0.5) ask();
+      if (Math.abs(mouse.toX - mouse.x) + Math.abs(mouse.toY - mouse.y) > 0.004) ask();
     }
     function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', function () { vh = window.innerHeight; ask(); });
-    if (finePointer) {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       window.addEventListener('pointermove', function (e) {
         mouse.toX = e.clientX / window.innerWidth * 2 - 1;
         mouse.toY = e.clientY / vh * 2 - 1;
-        mouse.toPx = e.clientX; mouse.toPy = e.clientY;
         ask();
       }, { passive: true });
-      doc.addEventListener('pointerleave', function () {
-        mouse.toX = mouse.toY = 0; mouse.toPx = window.innerWidth / 2; mouse.toPy = vh / 2; ask();
-      });
+      doc.addEventListener('pointerleave', function () { mouse.toX = mouse.toY = 0; ask(); });
     }
     update();
+  }
+
+  /* ---------- A statement that lights up word by word as you scroll ---------- */
+  function initWordReveal() {
+    if (reduceMotion.matches) return;
+    $$('.reveal-words').forEach(function (p) {
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      var texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach(function (t) {
+        var frag = document.createDocumentFragment();
+        t.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.textContent = part;
+          frag.appendChild(w);
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      var words = $$('.w', p), ticking = false;
+      function update() {
+        ticking = false;
+        var r = p.getBoundingClientRect(), vh = window.innerHeight;
+        var progress = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
+        var n = Math.round(progress * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('is-on', i < n); });
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    });
   }
 
   /* ---------- Live GitHub numbers (shown only when the API answers) ---------- */
@@ -329,7 +352,8 @@
     initHeader();
     initNavSpy();
     initReveal();
-    initDepth();
+    initParallax();
+    initWordReveal();
     initGitHubStats();
     initCopy();
     initPostFilter();
