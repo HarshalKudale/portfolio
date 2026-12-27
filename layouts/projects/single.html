@@ -1,25 +1,23 @@
 {{ define "main" }}
 <article class="project-page" aria-labelledby="project-title">
   {{- $visual := printf "visuals/%s.html" .Params.visual }}
-  <header class="chapter chapter-hero{{ with .Params.scene }} has-scene side-{{ . }}{{ end }} accent-{{ .Params.accent }}">
-    {{ if .Params.scene }}{{ partial "scene.html" (dict "page" . "eager" true) }}{{ end }}
-    <div class="wrap chapter-grid">
-      <div class="chapter-copy">
+  <header class="feature project-hero accent-{{ .Params.accent }}">
+    <div class="wrap feature-grid">
+      <div class="feature-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li aria-current="page">{{ .Title }}</li></ol></nav>
-        <p class="chapter-kicker">{{ .Params.format }}{{ with .Params.status }} · {{ . }}{{ end }}</p>
-        <h1 id="project-title" class="chapter-title" style="{{ partial "title-style.html" . }}">{{ .Title }}</h1>
-        <p class="chapter-tagline">{{ .Params.tagline }}</p>
+        <p class="feature-kicker">{{ .Params.format }}{{ with .Params.status }} · {{ . }}{{ end }}</p>
+        <h1 id="project-title" class="feature-title" style="{{ partial "title-style.html" . }}">{{ .Title }}</h1>
+        <p class="feature-tagline">{{ .Params.tagline }}</p>
         {{ partial "project-stats.html" . }}
-        <div class="chapter-actions">{{ partial "project-links.html" . }}</div>
+        <div class="feature-actions">{{ partial "project-links.html" . }}</div>
       </div>
-      {{ if not .Params.scene }}<div class="chapter-visual" aria-hidden="true"><div class="visual-frame" data-parallax="-0.08">{{ partial $visual . }}</div></div>{{ end }}
+      {{ if templates.Exists (printf "partials/%s" $visual) }}<div class="feature-visual" aria-hidden="true"><div class="visual-frame" data-tilt>{{ partial $visual . }}</div></div>{{ end }}
     </div>
   </header>
 
   <div class="paper-section">
     <div class="wrap project-layout">
       <div class="prose">
-        {{ if .Params.scene }}<div class="accent-{{ .Params.accent }}" aria-hidden="true"><div class="visual-frame visual-demo">{{ partial $visual . }}</div></div>{{ end }}
         {{ .Content }}
         {{ with .Params.features }}
         <h2>What it does</h2>

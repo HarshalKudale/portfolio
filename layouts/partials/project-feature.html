@@ -1,11 +1,14 @@
+{{- /* One featured project on the home page: the words on one side, the project's own screen on the other.
+       "scene" in its front matter says which side the screen stands on. */ -}}
 {{- $p := .page -}}
-<section class="chapter has-scene side-{{ $p.Params.scene }} accent-{{ $p.Params.accent }}" aria-labelledby="ch-{{ $p.File.ContentBaseName }}">
-  {{ partial "scene.html" (dict "page" $p) }}
-  <div class="wrap chapter-grid">
-    <div class="chapter-copy">
-      <p class="chapter-kicker reveal">{{ $p.Params.format }}</p>
-      <h3 class="chapter-title reveal" id="ch-{{ $p.File.ContentBaseName }}" style="{{ partial "title-style.html" $p }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
-      <p class="chapter-tagline reveal">{{ $p.Params.tagline }}</p>
+{{- $n := add .index 1 -}}
+{{- $visual := printf "visuals/%s.html" $p.Params.visual -}}
+<section class="feature side-{{ $p.Params.scene | default "right" }} accent-{{ $p.Params.accent }}" aria-labelledby="ch-{{ $p.File.ContentBaseName }}">
+  <div class="wrap feature-grid">
+    <div class="feature-copy">
+      <p class="feature-kicker reveal"><span class="feature-num">{{ printf "%02d" $n }}</span>{{ $p.Params.format }}</p>
+      <h3 class="feature-title reveal" id="ch-{{ $p.File.ContentBaseName }}" style="{{ partial "title-style.html" $p }}"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+      <p class="feature-tagline reveal">{{ $p.Params.tagline }}</p>
 
       {{ with $p.Params.proof }}
       <dl class="proof reveal">
@@ -16,10 +19,15 @@
       {{ with $p.Params.benchmark }}{{ partial "benchmark.html" . }}{{ end }}
 
       {{ partial "project-stats.html" $p }}
-      <div class="chapter-actions reveal">
+      <div class="feature-actions reveal">
         {{ partial "project-links.html" $p }}
         <a href="{{ $p.RelPermalink }}" class="u-link">The full story<span class="visually-hidden"> of {{ $p.Title }}</span></a>
       </div>
     </div>
+    {{ if templates.Exists (printf "partials/%s" $visual) }}
+    <div class="feature-visual reveal" aria-hidden="true">
+      <div class="visual-frame" data-tilt>{{ partial $visual $p }}</div>
+    </div>
+    {{ end }}
   </div>
 </section>
