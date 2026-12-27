@@ -409,8 +409,8 @@
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-      cx = W * (tall ? 0.56 : 0.66); cy = H * (tall ? 0.5 : 0.52);
-      scale = Math.min(W * (tall ? 0.3 : 0.24), H * 0.34);
+      cx = W * (tall ? 0.56 : 0.6); cy = H * (tall ? 0.5 : 0.47);
+      scale = Math.min(W * (tall ? 0.3 : 0.28), H * 0.4);
     }
 
     var yaw = 0.3, pitch = -0.42, mx = 0, my = 0, tmx = 0, tmy = 0;
@@ -456,7 +456,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       project();
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.2;
       edges.forEach(function (e) {
         var a = P[e[0]], b = P[e[1]], cross = e[2], from = nodes[e[0]];
         // calls inside a project take its colour; calls between projects are dashed ink
@@ -478,16 +478,19 @@
             ctx.globalAlpha = p.a;
           }
           ctx.fillStyle = n.color;
-          ctx.beginPath(); ctx.arc(p.x, p.y, 6.5 * p.s, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = p.a * 0.14;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 15 * p.s, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = p.a;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7.5 * p.s, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
-          ctx.font = '600 ' + Math.round(12.5 * p.s) + 'px ' + mono;
+          ctx.font = '600 ' + Math.round(13.5 * p.s) + 'px ' + mono;
           // labels point away from the middle, so they stay inside the picture
           var right = p.x < cx;
           ctx.textAlign = right ? 'left' : 'right';
-          ctx.fillText(n.name, p.x + (right ? 11 : -11) * p.s, p.y + 4 * p.s);
+          ctx.fillText(n.name, p.x + (right ? 19 : -19) * p.s, p.y + 4 * p.s);
         } else {
           ctx.fillStyle = 'rgba(' + inkRGB + ',1)';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.2 * p.s, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.8 * p.s, 0, Math.PI * 2); ctx.fill();
         }
       });
       ctx.globalAlpha = 1;
