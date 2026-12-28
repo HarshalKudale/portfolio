@@ -1,5 +1,9 @@
 # harshalkudale.com
 
+[![Stars](https://img.shields.io/github/stars/HarshalKudale/portfolio?style=flat)](https://github.com/HarshalKudale/portfolio/stargazers)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
+
 Personal site and portfolio of Harshal Kudale, built with [Hugo](https://gohugo.io/) and plain CSS/JS (no framework). One web font: Archivo, served from `static/fonts`.
 
 ## Run it
@@ -48,10 +52,3 @@ The list below the name comes from the featured projects: each links to its `web
 Skip link, semantic landmarks, labelled form fields, visible focus rings, AA contrast on every section colour. Parallax layers use
 `data-parallax` (vertical) and `data-drift` (horizontal) with a speed, and `data-depth` for how far a layer follows the mouse. All of it, and every animation, stops under
 `prefers-reduced-motion: reduce`; project animations only run while they're on screen.
-
-## Support
-
-If my work help you, you can buy me a coffee on Ko-fi or sponsor the work on GitHub.
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
