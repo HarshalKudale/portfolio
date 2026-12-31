@@ -321,7 +321,7 @@
       button.disabled = true;
       setStatus('Sending…', '');
       // messages land in my PostSink inbox
-      fetch('https://in.postsink.com/v1/in/b578bc1b-f423-40e0-8824-dbfc014a9944', {
+      fetch('https://in.postsink.com/inbox/7ze5skz40ys4', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
